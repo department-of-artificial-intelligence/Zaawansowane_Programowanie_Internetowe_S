@@ -1,0 +1,10 @@
+ul { list-style: none; padding: 0; }
+li { margin: 4px 0; }
+a {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: #1a4fd6;
+  text-decoration: underline;
+}
+a.selected { background-color: gold; }

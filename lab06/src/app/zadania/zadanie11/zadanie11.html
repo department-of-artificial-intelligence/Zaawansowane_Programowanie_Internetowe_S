@@ -1,0 +1,9 @@
+<img [src]="photos[index()]" alt="Zdjęcie {{ index() + 1 }}" />
+<p>Zdjęcie {{ index() + 1 }} z {{ photos.length }}</p>
+<!-- @if usuwa przycisk z drzewa DOM, zamiast go dezaktywować -->
+@if (!isFirst()) {
+  <button (click)="previous()">Poprzednie</button>
+}
+@if (!isLast()) {
+  <button (click)="next()">Następne</button>
+}

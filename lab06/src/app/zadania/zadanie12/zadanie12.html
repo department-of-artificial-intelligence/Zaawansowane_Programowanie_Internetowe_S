@@ -1,0 +1,14 @@
+<div class="stars">
+  @for (star of stars; track star) {
+    <span [class]="star <= rating() ? 'star active' : 'star'"
+          (click)="rate(star)"
+          title="Ocena {{ star }}">★</span>
+  }
+</div>
+<p>
+  @if (rating()) {
+    Twoja ocena: {{ rating() }} / 5
+  } @else {
+    Kliknij gwiazdkę, aby ocenić
+  }
+</p>

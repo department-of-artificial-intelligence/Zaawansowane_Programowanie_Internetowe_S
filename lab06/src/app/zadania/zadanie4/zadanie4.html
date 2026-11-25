@@ -1,0 +1,8 @@
+<p [class]="pClass()">{{ text() }}</p>
+<button (click)="showName()">Pokaż imię i nazwisko</button>
+<button (click)="toggleBig()">
+  Czcionka 20px: {{ pClass().big ? 'wyłącz' : 'włącz' }}
+</button>
+<button (click)="toggleGreen()">
+  Zielony i przekreślony: {{ pClass().green ? 'wyłącz' : 'włącz' }}
+</button>

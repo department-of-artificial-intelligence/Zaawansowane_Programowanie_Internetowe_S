@@ -1,0 +1,7 @@
+.star {
+  font-size: 40px;
+  color: #ccc;
+  cursor: pointer;
+  user-select: none;
+}
+.star.active { color: gold; }

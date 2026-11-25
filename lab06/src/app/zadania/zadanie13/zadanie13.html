@@ -1,0 +1,5 @@
+<label>
+  Temperatura (°C):
+  <input type="text" placeholder="np. 36.6" [value]="celsius()" (input)="onInput($event)" />
+</label>
+<p [class.error]="isError()">{{ result() }}</p>

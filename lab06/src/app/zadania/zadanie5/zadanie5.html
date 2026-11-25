@@ -1,0 +1,9 @@
+<ul>
+  @for (link of links(); track link.url) {
+    <li>
+      <a [href]="link.url" [class.selected]="link.selected" (click)="toggle($event, link)">
+        {{ link.name }}
+      </a>
+    </li>
+  }
+</ul>

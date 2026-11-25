@@ -1,0 +1,7 @@
+<img [src]="photos[index()]" alt="Zdjęcie {{ index() + 1 }}" />
+<p>Zdjęcie {{ index() + 1 }} z {{ photos.length }}</p>
+<button (click)="previous()">Poprzednie</button>
+<button (click)="next()">Następne</button>
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}
