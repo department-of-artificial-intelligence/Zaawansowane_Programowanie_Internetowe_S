@@ -118,3 +118,30 @@ const app = new ClickCounterApp(
   "input2"
 );
 app.init();
+//Zadanie 12-13
+class App {
+   private input: HTMLInputElement;
+  private paragraph: HTMLParagraphElement;
+constructor(
+    inputId: string,
+  paragraphId : string
+  ) {
+    this.input = document.querySelector<HTMLInputElement>(`#${inputId}`)!;
+    this.paragraph = document.querySelector<HTMLParagraphElement>(`#${paragraphId}`)!;
+  }
+public start() {
+    this.paragraphShow();
+}
+  private paragraphShow(): void {
+   fromEvent(this.input, "keyup")
+    .pipe(
+    map(_ => {if (this.input.value.length>=5){return this.input.value } else{return null}})
+    )
+    .subscribe((str: string)=>this.paragraph.innerHTML = str);
+  }
+}
+let app1 = new App(
+  "input",
+  "paragraph"
+);
+app1.start();
