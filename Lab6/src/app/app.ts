@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Zad03 } from './zad03/zad03';
+import { Zad04 } from './zad04/zad04';
 
 @Component({
   selector: 'app-root',
-  imports: [Zad03],
+  imports: [Zad04],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
