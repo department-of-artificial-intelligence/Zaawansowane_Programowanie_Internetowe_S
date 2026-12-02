@@ -8,3 +8,32 @@
   color: green;
   text-decoration: line-through;
 }
+
+/*zadanie5*/
+
+.selected-link {
+  background-color: lightblue;
+}
+
+/*zadanie9*/
+
+.gallery-img {
+  width: 400px;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/*zadanie12*/
+
+.star {
+  font-size: 32px;
+  color: lightgray;
+  cursor: pointer;
+  user-select: none;
+}
+
+.active-star {
+  color: gold;
+}

@@ -9,6 +9,91 @@
 <button (click)="setLargeText3()">Czcionka 20px</button>
 <button (click)="setGreenStrike3()">Zielony i przekreślony</button>
 
+<p>Zadanie4</p>
+<button (click)="toggleLargeText4()">Przełącz czcionkę 20px</button>
+<button (click)="toggleGreenStrike4()">Przełącz zielony i przekreślony</button>
+
 <p>{{ fullName() }}</p>
 <p [class]="paragraphClass()">{{ fullName() }}</p>
 <p [class]="paragraphClasses3()">{{ fullName() }}</p>
+<p [class]="paragraphClasses4()">{{ fullName() }}</p>
+
+<p>Zadanie5</p>
+<ul>
+  @for (link of links5(); track link.url; let idx = $index) {
+    <li>
+      <a
+        [href]="link.url"
+        [class]="link.selected ? 'selected-link' : undefined"
+        (click)="toggleLink5($event, idx)"
+      >
+        {{ link.name }}
+      </a>
+    </li>
+  }
+</ul>
+
+<p>Zadanie6</p>
+<ul>
+  @for (link of links6(); track link.url; let idx = $index) {
+    <li>
+      <a
+        [href]="link.url"
+        [class]="selectedLinkIndex6() === idx ? 'selected-link' : undefined"
+        (click)="selectLink6($event, idx)"
+      >
+        {{ link.name }}
+      </a>
+    </li>
+  }
+</ul>
+
+<p>Zadanie7</p>
+<p>{{ counter7() }}</p>
+<button (click)="increment7()">+1</button>
+<button (click)="decrement7()">-1</button>
+
+<p>Zadanie8</p>
+<p>{{ counter8() }}</p>
+<button (click)="changeCounter8(1)">+1</button>
+<button (click)="changeCounter8(-1)">-1</button>
+<button (click)="changeCounter8(2)">+2</button>
+<button (click)="changeCounter8(-2)">-2</button>
+
+<p>Zadanie9</p>
+<img class="gallery-img" [src]="photos9[currentPhotoIndex9()]" alt="Zdjęcie z galerii" />
+<button (click)="prevPhoto9()">Poprzednie</button>
+<button (click)="nextPhoto9()">Następne</button>
+@if (galleryMessage9()) {
+  <p>{{ galleryMessage9() }}</p>
+}
+
+<p>Zadanie10</p>
+<img class="gallery-img" [src]="photos10[currentPhotoIndex10()]" alt="Zdjęcie z galerii" />
+<button [disabled]="currentPhotoIndex10() === 0" (click)="prevPhoto10()">Poprzednie</button>
+<button [disabled]="currentPhotoIndex10() === photos10.length - 1" (click)="nextPhoto10()">
+  Następne
+</button>
+
+<p>Zadanie11</p>
+<img class="gallery-img" [src]="photos11[currentPhotoIndex11()]" alt="Zdjęcie z galerii" />
+@if (currentPhotoIndex11() > 0) {
+  <button (click)="prevPhoto11()">Poprzednie</button>
+}
+@if (currentPhotoIndex11() < photos11.length - 1) {
+  <button (click)="nextPhoto11()">Następne</button>
+}
+
+<p>Zadanie12</p>
+<div>
+  @for (star of stars12; track star) {
+    <span class="star" [class]="{ 'active-star': star <= rating12() }" (click)="rate12(star)">
+      ★
+    </span>
+  }
+</div>
+<p>Ocena: {{ rating12() }} / 5</p>
+
+<p>Zadanie13</p>
+<input type="text" placeholder="Temperatura w °C" (input)="onCelsiusInput13($event)" />
+<p>{{ fahrenheitResult13() }}</p>
