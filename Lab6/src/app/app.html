@@ -1,1 +1,40 @@
-<app-first></app-first>
+<header>
+  <h1>Zajęcia 6 – wprowadzenie do Angular</h1>
+  <nav>
+    <button [class.aktywne]="wybrane() === 0" (click)="wybierz(0)">Przykład</button>
+    @for (zadanie of zadania; track zadanie.numer) {
+      <button [class.aktywne]="wybrane() === zadanie.numer"
+              [title]="zadanie.tytul"
+              (click)="wybierz(zadanie.numer)">{{ zadanie.numer }}</button>
+    }
+  </nav>
+</header>
+
+<main>
+  @if (wybrane() === 0) {
+    <h2>Przykład z instrukcji (komponent First)</h2>
+  } @else {
+    @for (zadanie of zadania; track zadanie.numer) {
+      @if (zadanie.numer === wybrane()) {
+        <h2>Zadanie {{ zadanie.numer }}. {{ zadanie.tytul }}</h2>
+      }
+    }
+  }
+
+  @switch (wybrane()) {
+    @case (0) { <app-first></app-first> }
+    @case (1) { <app-zad01></app-zad01> }
+    @case (2) { <app-zad02></app-zad02> }
+    @case (3) { <app-zad03></app-zad03> }
+    @case (4) { <app-zad04></app-zad04> }
+    @case (5) { <app-zad05></app-zad05> }
+    @case (6) { <app-zad06></app-zad06> }
+    @case (7) { <app-zad07></app-zad07> }
+    @case (8) { <app-zad08></app-zad08> }
+    @case (9) { <app-zad09></app-zad09> }
+    @case (10) { <app-zad10></app-zad10> }
+    @case (11) { <app-zad11></app-zad11> }
+    @case (12) { <app-zad12></app-zad12> }
+    @case (13) { <app-zad13></app-zad13> }
+  }
+</main>

@@ -1,0 +1,4 @@
+figure { margin: 0 0 .75rem; }
+img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 6px; }
+figcaption { margin-top: .25rem; }
+.komunikat { color: #c92a2a; min-height: 1.5em; }

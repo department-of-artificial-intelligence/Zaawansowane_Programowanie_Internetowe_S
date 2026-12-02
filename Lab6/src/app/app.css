@@ -1,0 +1,7 @@
+header { padding: 1rem 1.5rem; border-bottom: 1px solid #dee2e6; }
+h1 { margin: 0 0 .75rem; font-size: 1.4rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+nav button { min-width: 2.4rem; }
+nav button.aktywne { background: #1971c2; border-color: #1971c2; color: #fff; }
+main { padding: 0 1.5rem 2rem; max-width: 48rem; }
+h2 { font-size: 1.15rem; }

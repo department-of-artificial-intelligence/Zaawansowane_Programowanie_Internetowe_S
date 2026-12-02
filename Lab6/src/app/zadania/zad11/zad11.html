@@ -1,0 +1,10 @@
+<figure>
+  <img [src]="aktualne().adres" [alt]="aktualne().opis" />
+  <figcaption>{{ indeks() + 1 }} / {{ zdjecia.length }}: {{ aktualne().opis }}</figcaption>
+</figure>
+@if (!czyPierwsze()) {
+  <button (click)="poprzednie()">Poprzednie</button>
+}
+@if (!czyOstatnie()) {
+  <button (click)="nastepne()">Następne</button>
+}

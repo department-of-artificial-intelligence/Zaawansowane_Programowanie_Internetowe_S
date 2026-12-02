@@ -1,0 +1,4 @@
+ul { list-style: none; padding: 0; }
+li { margin: .25rem 0; }
+a { display: inline-block; padding: .2rem .5rem; border-radius: 4px; }
+.zaznaczony { background-color: gold; }

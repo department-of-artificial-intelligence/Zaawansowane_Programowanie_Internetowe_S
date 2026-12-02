@@ -1,0 +1,8 @@
+<p [class]="klasy()">{{ tekst() }}</p>
+<button (click)="pokazImieINazwisko()">Pokaż imię i nazwisko</button>
+<button (click)="przelaczRozmiar()">
+  {{ klasy().duzy ? 'Wyłącz' : 'Włącz' }} czcionkę 20px
+</button>
+<button (click)="przelaczPrzekreslenie()">
+  {{ klasy().przekreslony ? 'Wyłącz' : 'Włącz' }} zielony i przekreślony
+</button>

@@ -1,0 +1,7 @@
+<div class="gwiazdki">
+  @for (numer of gwiazdki; track numer) {
+    <span [class]="{ gwiazdka: true, wybrana: numer <= ocena() }"
+          (click)="rate(numer)">★</span>
+  }
+</div>
+<p>Ocena: {{ ocena() }} / {{ gwiazdki.length }}</p>

@@ -1,0 +1,9 @@
+<ul>
+  @for (link of linki; track link.adres) {
+    <li>
+      <a [href]="link.adres" target="_blank" rel="noopener"
+         [class.zaznaczony]="zaznaczone().has(link.adres)"
+         (click)="przelacz(link)">{{ link.nazwa }}</a>
+    </li>
+  }
+</ul>

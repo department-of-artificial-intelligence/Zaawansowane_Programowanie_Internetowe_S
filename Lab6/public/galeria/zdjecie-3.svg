@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#134e5e"/><stop offset="1" stop-color="#71b280"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#g)"/>
+<circle cx="520" cy="110" r="50" fill="#fff" opacity=".35"/>
+<path d="M80 400 L140 200 L200 400 Z M260 400 L330 150 L400 400 Z M460 400 L520 230 L580 400 Z" fill="#000" opacity=".35"/>
+<text x="32" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="40" fill="#fff">3. Las</text>
+</svg>

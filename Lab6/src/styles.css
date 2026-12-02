@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+/* Style globalne – dotyczą wszystkich komponentów */
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+button { font: inherit; padding: .3rem .7rem; margin: 0 .25rem .25rem 0; cursor: pointer;
+         border: 1px solid #adb5bd; border-radius: 4px; background: #f8f9fa; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+input { font: inherit; padding: .3rem .5rem; }

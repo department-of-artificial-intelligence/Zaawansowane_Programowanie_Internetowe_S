@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141e30"/><stop offset="1" stop-color="#243b55"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#g)"/>
+<circle cx="520" cy="110" r="50" fill="#fff" opacity=".35"/>
+<path d="M40 480 V260 H120 V480 Z M150 480 V180 H230 V480 Z M260 480 V300 H330 V480 Z M360 480 V140 H450 V480 Z M480 480 V230 H580 V480 Z" fill="#000" opacity=".35"/>
+<text x="32" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="40" fill="#fff">5. Miasto nocą</text>
+</svg>
