@@ -1,0 +1,17 @@
+<div class="row g-3">
+  <div class="col-6">
+    <div class="miniatury">
+      @for (zdjecie of zdjecia; track zdjecie.adres) {
+        <img class="miniatura" [class.wybrana]="zdjecie === wybrane()"
+             [src]="zdjecie.adres" [alt]="zdjecie.opis" (click)="wybrane.set(zdjecie)" />
+      }
+    </div>
+  </div>
+  <div class="col-6">
+    @if (wybrane(); as zdjecie) {
+      <app-podglad-zdjecia [zdjecie]="zdjecie" />
+    } @else {
+      <p class="text-muted">Kliknij miniaturę, aby wyświetlić zdjęcie.</p>
+    }
+  </div>
+</div>

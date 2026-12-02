@@ -1,0 +1,8 @@
+<div class="row mb-3 align-items-center">
+  <div class="col-7">
+    <input type="text" class="form-control" placeholder="Szukaj po nazwisku" (input)="change($event)" />
+  </div>
+  <label class="col-5 col-form-label">
+    Liczba wyników:<span class="ms-2">{{ contactService.numberOfContacts() }}</span>
+  </label>
+</div>

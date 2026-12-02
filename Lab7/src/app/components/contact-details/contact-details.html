@@ -1,0 +1,22 @@
+<div class="card m-4">
+  <header class="card-header">
+    <span class="card-title">Szczegóły kontaktu</span>
+  </header>
+  <div class="card-body">
+    <h2>{{ contact().firstName }} {{ contact().lastName }}</h2>
+    <p class="mb-1">Wiek: {{ contact().age }}</p>
+    <!-- Zadanie 20: w widoku szczegółów ocena jest tylko do odczytu -->
+    <p>Ocena: <app-star-rating [value]="contactService.ratingOf(contact().id)" [readonly]="true" /></p>
+    <ul>
+      @for (email of contact().emails; track email) {
+        <li>
+          <a href="mailto:{{ email.value }}">{{ email.value }}</a>
+          <span class="badge text-bg-info ms-1">{{ email.category.name }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="card-footer d-flex justify-content-end">
+    <button class="btn btn-primary" (click)="close()">Zamknij</button>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card m-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="card-title mb-0">Lista kontaktów</span>
+        <span>
+          <button class="btn btn-primary me-2" (click)="showForm()">Dodaj</button>
+          <button class="btn btn-light" (click)="onClick()">{{ title() }}</button>
+        </span>
+      </div>
+      <div class="card-body">
+        <app-search></app-search>
+        @if (isListShown()) {
+          <!-- Zadanie 24: komunikat do czasu wczytania danych -->
+          @if (contactService.isLoaded()) {
+            <ul class="list-group">
+              @for (contact of contactService.contacts(); track contact.id; let idx = $index) {
+                <li class="list-group-item d-flex justify-content-between align-items-start gap-2"
+                    [class.active]="contact === selectedContact()"
+                    (click)="changeContact(contact)">
+                  <div>
+                    <div>{{ idx + 1 }}. {{ contact.firstName }} {{ contact.lastName }}</div>
+                    <ul class="mb-1">
+                      @for (email of contact.emails; track email) {
+                        <li>
+                          <a href="mailto:{{ email.value }}"
+                             [class.text-white]="contact === selectedContact()">{{ email.value }}</a>
+                        </li>
+                      }
+                    </ul>
+                    <!-- Zadanie 19: ocena z możliwością zmiany; stopPropagation, żeby nie zaznaczać wiersza -->
+                    <div class="d-flex align-items-center gap-2" (click)="$event.stopPropagation()">
+                      <app-star-rating [value]="contactService.ratingOf(contact.id)"
+                                       (valueChange)="rate(contact, $event)" />
+                      <button class="btn btn-sm"
+                              [class.btn-light]="contact === selectedContact()"
+                              [class.btn-outline-secondary]="contact !== selectedContact()"
+                              (click)="resetRating(contact, $event)">Wyzeruj ocenę</button>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-column align-items-end gap-1">
+                    <img class="icon" alt=""
+                         [src]="contact.sex === 'Male' ? 'images/man.svg' : 'images/woman.svg'" />
+                    <!-- Zadanie 18 -->
+                    <button class="btn btn-sm" [class.btn-light]="contact === selectedContact()"
+                            [class.btn-outline-primary]="contact !== selectedContact()"
+                            (click)="edit(contact, $event)">Edytuj</button>
+                    <button class="btn btn-sm" [class.btn-light]="contact === selectedContact()"
+                            [class.btn-outline-danger]="contact !== selectedContact()"
+                            (click)="askRemove(contact, $event)">Usuń</button>
+                  </div>
+                </li>
+              } @empty {
+                <li class="alert alert-warning mb-0" style="list-style: none">Lista kontaktów jest pusta</li>
+              }
+            </ul>
+          } @else {
+            <div class="alert alert-info mb-0">Ładowanie...</div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    @if (selectedContact(); as contact) {
+      <app-contact-details [contact]="contact" (closed)="contactClosed()" />
+    }
+    @if (isFormShown()) {
+      <!-- @for z jednym elementem i track: zmiana edytowanego kontaktu tworzy formularz od nowa
+           (inaczej przy przejściu z edycji jednego kontaktu do drugiego zostałyby stare dane) -->
+      @for (edited of [editedContact()]; track edited) {
+        <app-create-contact [contactToEdit]="edited" (closed)="formClosed()" />
+      }
+    }
+  </div>
+</div>
+
+@if (contactToRemove(); as contact) {
+  <app-confirm-dialog title="Usuwanie kontaktu"
+                      [message]="'Czy na pewno chcesz usunąć kontakt ' + contact.firstName + ' ' + contact.lastName + '?'"
+                      (confirmed)="confirmRemove()" (cancelled)="cancelRemove()" />
+}

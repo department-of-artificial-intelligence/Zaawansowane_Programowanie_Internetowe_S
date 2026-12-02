@@ -1,0 +1,6 @@
+<span class="stars" [class.readonly]="readonly()"
+      [attr.aria-label]="'Ocena ' + value() + ' na 5'">
+  @for (star of stars; track star) {
+    <span class="star" [class.filled]="star <= value()" (click)="setValue(star)">&#9733;</span>
+  }
+</span>

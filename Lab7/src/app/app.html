@@ -1,0 +1,51 @@
+<header class="border-bottom px-4 py-3">
+  <h1 class="h4 mb-3">Zajęcia 7 – komunikacja między komponentami, formularze i usługi</h1>
+  <nav class="d-flex flex-wrap gap-1">
+    <button class="btn btn-sm" [class.btn-primary]="wybrane() === KONTAKTY"
+            [class.btn-outline-secondary]="wybrane() !== KONTAKTY" (click)="wybierz(KONTAKTY)">Kontakty</button>
+    @for (zadanie of zadania; track zadanie.numer) {
+      <button class="btn btn-sm nr" [title]="zadanie.tytul"
+              [class.btn-primary]="wybrane() === zadanie.numer"
+              [class.btn-outline-secondary]="wybrane() !== zadanie.numer"
+              (click)="wybierz(zadanie.numer)">{{ zadanie.numer }}</button>
+    }
+  </nav>
+</header>
+
+<main class="px-4 py-3">
+  @if (aktualne(); as zadanie) {
+    <h2 class="h5">Zadanie {{ zadanie.numer }}. {{ zadanie.tytul }}</h2>
+    @if (zadanie.opis) {
+      <div class="alert alert-info py-2">{{ zadanie.opis }}</div>
+    }
+  } @else {
+    <h2 class="h5">Aplikacja z kontaktami z instrukcji</h2>
+    <p class="text-muted">Zawiera rozwiązania zadań 18, 19, 20, 22 i 24.</p>
+  }
+
+  @if (pokazKontakty()) {
+    <app-contacts-list />
+  } @else {
+    @switch (wybrane()) {
+      @case (1) { <app-zad01 /> }
+      @case (2) { <app-zad02 /> }
+      @case (3) { <app-zad03 /> }
+      @case (4) { <app-zad04 /> }
+      @case (5) { <app-zad05 /> }
+      @case (6) { <app-zad06 /> }
+      @case (7) { <app-zad07 /> }
+      @case (8) { <app-zad08 /> }
+      @case (9) { <app-zad09 /> }
+      @case (10) { <app-zad10 /> }
+      @case (11) { <app-zad11 /> }
+      @case (12) { <app-zad12 /> }
+      @case (13) { <app-zad13 /> }
+      @case (14) { <app-zad14 /> }
+      @case (15) { <app-zad15 /> }
+      @case (16) { <app-zad16 /> }
+      @case (17) { <app-zad17 /> }
+      @case (21) { <app-zad21 /> }
+      @case (23) { <app-zad23 /> }
+    }
+  }
+</main>

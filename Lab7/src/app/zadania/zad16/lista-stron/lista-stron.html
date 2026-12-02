@@ -1,0 +1,41 @@
+<ul class="list-group mb-3">
+  @for (strona of serwis.strony(); track strona.id) {
+    <li class="list-group-item d-flex justify-content-between align-items-center"
+        [class.active]="strona === serwis.wybrana()" role="button" (click)="serwis.wybierz(strona.id)">
+      {{ strona.nazwa }}
+      <span>
+        <button class="btn btn-sm btn-outline-primary me-1" (click)="edytuj(strona, $event, form)">Edytuj</button>
+        <button class="btn btn-sm btn-outline-danger" (click)="usun(strona, $event)">Usuń</button>
+      </span>
+    </li>
+  }
+</ul>
+
+<form #form="ngForm" (ngSubmit)="zapisz(form)" class="card card-body" novalidate>
+  <h6>{{ edytowanaId() === undefined ? 'Nowa strona' : 'Edycja strony' }}</h6>
+  <div class="mb-2">
+    <input class="form-control" name="nazwa" placeholder="Nazwa strony" [(ngModel)]="dane.nazwa"
+           required #nazwa="ngModel" [class.is-invalid]="nazwa.invalid && nazwa.dirty" />
+    @if (nazwa.invalid && nazwa.dirty) {
+      <div class="invalid-feedback">Podaj nazwę strony</div>
+    }
+  </div>
+  <div class="mb-2">
+    <input class="form-control" name="adres" placeholder="Adres (https://...)" [(ngModel)]="dane.adres"
+           required #adres="ngModel" [class.is-invalid]="adres.invalid && adres.dirty" />
+    @if (adres.invalid && adres.dirty) {
+      <div class="invalid-feedback">Podaj adres strony</div>
+    }
+  </div>
+  <div class="mb-2">
+    <textarea class="form-control" name="opis" rows="3" placeholder="Opis" [(ngModel)]="dane.opis"
+              required #opis="ngModel" [class.is-invalid]="opis.invalid && opis.dirty"></textarea>
+    @if (opis.invalid && opis.dirty) {
+      <div class="invalid-feedback">Podaj opis strony</div>
+    }
+  </div>
+  <div>
+    <button class="btn btn-primary me-2" type="submit" [disabled]="form.invalid">zapisz</button>
+    <button class="btn btn-secondary" type="button" (click)="anuluj(form)">anuluj</button>
+  </div>
+</form>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2193b0"/><stop offset="1" stop-color="#6dd5ed"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#g)"/>
+<circle cx="520" cy="110" r="50" fill="#fff" opacity=".35"/>
+<path d="M0 300 Q160 260 320 300 T640 300 L640 480 L0 480 Z" fill="#000" opacity=".35"/>
+<text x="32" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="40" fill="#fff">2. Morze</text>
+</svg>

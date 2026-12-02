@@ -1,0 +1,35 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <ul class="list-group mb-3">
+      @for (strona of strony(); track strona.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            [class.active]="strona === wybrana()" role="button" (click)="pokazSzczegoly(strona)">
+          {{ strona.nazwa }}
+          <span>
+            <button class="btn btn-sm btn-outline-primary me-1" (click)="edytuj(strona, $event, form)">Edytuj</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="zapytajOUsuniecie(strona, $event)">Usuń</button>
+          </span>
+        </li>
+      }
+    </ul>
+
+    <form #form="ngForm" (ngSubmit)="zapisz(form)" class="card card-body">
+      <h6>{{ edytowanaId() === undefined ? 'Nowa strona' : 'Edycja strony' }}</h6>
+      <input class="form-control mb-2" name="nazwa" placeholder="Nazwa strony" [(ngModel)]="dane.nazwa" />
+      <input class="form-control mb-2" name="adres" placeholder="Adres (https://...)" [(ngModel)]="dane.adres" />
+      <textarea class="form-control mb-2" name="opis" rows="3" placeholder="Opis" [(ngModel)]="dane.opis"></textarea>
+      <div>
+        <button class="btn btn-primary me-2" type="submit">zapisz</button>
+        <button class="btn btn-secondary" type="button" (click)="anuluj(form)">anuluj</button>
+      </div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    @if (wybrana(); as strona) {
+      <app-szczegoly-strony [strona]="strona" (zamknij)="wybrana.set(undefined)" />
+    }
+    @if (doUsuniecia(); as strona) {
+      <app-potwierdzenie-usuniecia [strona]="strona" (potwierdz)="usun()" (anuluj)="doUsuniecia.set(undefined)" />
+    }
+  </div>
+</div>

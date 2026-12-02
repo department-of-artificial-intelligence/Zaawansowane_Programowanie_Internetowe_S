@@ -1,0 +1,23 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <ul class="list-group">
+      @for (strona of strony(); track strona.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            [class.active]="strona === wybrana()" role="button" (click)="pokazSzczegoly(strona)">
+          {{ strona.nazwa }}
+          <button class="btn btn-sm btn-outline-danger" (click)="zapytajOUsuniecie(strona, $event)">Usuń</button>
+        </li>
+      } @empty {
+        <li class="list-group-item text-muted">Lista jest pusta</li>
+      }
+    </ul>
+  </div>
+  <div class="col-md-6">
+    @if (wybrana(); as strona) {
+      <app-szczegoly-strony [strona]="strona" (zamknij)="wybrana.set(undefined)" />
+    }
+    @if (doUsuniecia(); as strona) {
+      <app-potwierdzenie-usuniecia [strona]="strona" (potwierdz)="usun()" (anuluj)="doUsuniecia.set(undefined)" />
+    }
+  </div>
+</div>

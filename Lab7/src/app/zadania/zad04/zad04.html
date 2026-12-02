@@ -1,0 +1,17 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="list-group">
+      @for (strona of strony; track strona.id) {
+        <button type="button" class="list-group-item list-group-item-action"
+                [class.active]="strona === wybrana()" (click)="wybrana.set(strona)">
+          {{ strona.nazwa }}
+        </button>
+      }
+    </div>
+  </div>
+  <div class="col-md-6">
+    @if (wybrana(); as strona) {
+      <app-szczegoly-strony [strona]="strona" (zamknij)="wybrana.set(undefined)" />
+    }
+  </div>
+</div>

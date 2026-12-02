@@ -1,0 +1,20 @@
+<div class="row g-3">
+  <div class="col-6">
+    <div class="miniatury">
+      @for (zdjecie of zdjecia; track zdjecie.adres; let i = $index) {
+        <img class="miniatura" [class.wybrana]="i === indeks()"
+             [src]="zdjecie.adres" [alt]="zdjecie.opis" (click)="wybierz(i)" />
+      }
+    </div>
+  </div>
+  <div class="col-6">
+    @if (wybrane(); as zdjecie) {
+      <app-podglad-z-nawigacja [zdjecie]="zdjecie"
+                               [maPoprzednie]="indeks()! > 0"
+                               [maNastepne]="indeks()! < zdjecia.length - 1"
+                               (poprzednie)="przesun(-1)" (nastepne)="przesun(1)" />
+    } @else {
+      <p class="text-muted">Kliknij miniaturę, aby wyświetlić zdjęcie.</p>
+    }
+  </div>
+</div>

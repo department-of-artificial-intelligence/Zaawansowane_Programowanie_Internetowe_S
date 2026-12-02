@@ -1,0 +1,15 @@
+<p class="fs-5">{{ summary() }}</p>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="input-group mb-3">
+      <input #nowe class="form-control" placeholder="Nowe zadanie" (keyup.enter)="add(nowe)" />
+      <button class="btn btn-primary" (click)="add(nowe)">Dodaj</button>
+    </div>
+    <app-todo-list [selectedId]="selectedId()" (selected)="selectedId.set($event)" />
+  </div>
+  <div class="col-md-6">
+    @if (selected(); as todo) {
+      <app-todo-details [todo]="todo" (closed)="selectedId.set(undefined)" />
+    }
+  </div>
+</div>
