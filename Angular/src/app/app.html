@@ -1,0 +1,127 @@
+<main>
+  <h1>Wprowadzenie do Angulara</h1>
+
+  <label for="task">Wybierz zadanie</label>
+  <select id="task" #taskSelect (change)="chooseTask(taskSelect.value)">
+    <option value="1">1. Wyświetlanie imienia i nazwiska</option>
+    <option value="2">2. Rozłączne efekty tekstu</option>
+    <option value="3">3. Połączone efekty tekstu</option>
+    <option value="4">4. Przełączanie efektów tekstu</option>
+    <option value="5">5. Wielokrotny wybór linków</option>
+    <option value="6">6. Pojedynczy wybór linku</option>
+    <option value="7">7. Licznik z przyciskami +1 i -1</option>
+    <option value="8">8. Licznik z czterema przyciskami</option>
+    <option value="9">9. Galeria z komunikatami</option>
+    <option value="10">10. Galeria z nieaktywnymi przyciskami</option>
+    <option value="11">11. Galeria ze znikającymi przyciskami</option>
+    <option value="12">12. Ocena w gwiazdkach</option>
+    <option value="13">13. Przelicznik temperatury</option>
+  </select>
+
+  <section>
+    @if (task() <= 4) {
+      <h2>Imię i nazwisko</h2>
+      <p
+        class="name"
+        [class.large]="largeText()"
+        [class.crossed]="crossedText()"
+        aria-live="polite"
+      >
+        {{ displayedName() }}
+      </p>
+      <div class="actions">
+        <button type="button" (click)="showName()">Pokaż imię i nazwisko</button>
+        @if (task() >= 2) {
+          <button type="button" [attr.aria-pressed]="largeText()" (click)="changeSize()">
+            Rozmiar 20 px
+          </button>
+          <button type="button" [attr.aria-pressed]="crossedText()" (click)="changeColor()">
+            Zielony i przekreślony
+          </button>
+        }
+      </div>
+    } @else if (task() <= 6) {
+      <h2>Ulubione linki</h2>
+      <ul class="links">
+        @for (link of links; track link.url) {
+          <li>
+            <a
+              [href]="link.url"
+              [class.selected]="selectedLinks().includes(link.url)"
+              (click)="selectLink($event, link.url)"
+            >
+              {{ link.name }}
+            </a>
+          </li>
+        }
+      </ul>
+    } @else if (task() <= 8) {
+      <h2>Licznik</h2>
+      <p class="count" aria-live="polite">{{ count() }}</p>
+      <div class="actions">
+        <button type="button" (click)="changeCount(1)">+1</button>
+        <button type="button" (click)="changeCount(-1)">-1</button>
+        @if (task() === 8) {
+          <button type="button" (click)="changeCount(2)">+2</button>
+          <button type="button" (click)="changeCount(-2)">-2</button>
+        }
+      </div>
+    } @else if (task() <= 11) {
+      <h2>Galeria zdjęć</h2>
+      <figure>
+        <img [src]="photo().src" [alt]="photo().alt" />
+        <figcaption>{{ photoIndex() + 1 }} / {{ photos.length }} · {{ photo().alt }}</figcaption>
+      </figure>
+      <div class="actions">
+        @if (task() !== 11 || !firstPhoto()) {
+          <button type="button" [disabled]="task() === 10 && firstPhoto()" (click)="movePhoto(-1)">
+            Poprzednie
+          </button>
+        }
+        @if (task() !== 11 || !lastPhoto()) {
+          <button type="button" [disabled]="task() === 10 && lastPhoto()" (click)="movePhoto(1)">
+            Następne
+          </button>
+        }
+      </div>
+      @if (task() === 9) {
+        <p class="gallery-message" aria-live="polite">{{ galleryMessage() }}</p>
+      }
+    } @else if (task() === 12) {
+      <h2>Ocena w gwiazdkach</h2>
+      <div class="actions">
+        @for (star of stars; track star) {
+          <button
+            type="button"
+            class="star"
+            [class]="star <= rating() ? 'rated' : ''"
+            [attr.aria-label]="'Ocena ' + star + ' z 5'"
+            [attr.aria-pressed]="star === rating()"
+            (click)="rate(star)"
+          >
+            {{ star <= rating() ? '★' : '☆' }}
+          </button>
+        }
+      </div>
+      <p aria-live="polite">
+        @if (rating()) {
+          Aktualna ocena {{ rating() }} / 5
+        } @else {
+          Wybierz ocenę od 1 do 5.
+        }
+      </p>
+    } @else {
+      <h2>Temperatura w Fahrenheitach</h2>
+      <label for="celsius">Temperatura w °C</label>
+      <input
+        id="celsius"
+        type="text"
+        inputmode="decimal"
+        #temperature
+        [value]="celsiusInput()"
+        (input)="celsiusInput.set(temperature.value)"
+      />
+      <p aria-live="polite">{{ temperatureResult() }}</p>
+    }
+  </section>
+</main>
