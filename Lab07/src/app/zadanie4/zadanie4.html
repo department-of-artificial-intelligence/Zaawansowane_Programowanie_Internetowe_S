@@ -1,0 +1,22 @@
+<h2>Zadanie 4</h2>
+
+<div class="gallery-layout">
+  <div class="thumbnails-panel">
+    @for (photo of photos(); track photo.id) {
+    <div class="thumbnail-item"
+         [class.selected]="selectedPhoto()?.id === photo.id"
+         (click)="selectPhoto(photo)">
+      <img [src]="photo.url" [alt]="photo.title" />
+      <span>{{ photo.title }}</span>
+    </div>
+    }
+  </div>
+
+  <div class="preview-panel">
+    @if (selectedPhoto(); as photo) {
+    <app-zadanie4-photo [photo]="photo"></app-zadanie4-photo>
+    } @else {
+    <p class="placeholder">Kliknij wybraną miniaturę po lewej stronie, aby wyświetlić zdjęcie.</p>
+    }
+  </div>
+</div>

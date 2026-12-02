@@ -1,0 +1,6 @@
+<h2>Zadanie 2</h2>
+<button class="btn" (click)="showSecondComponent()">Pokaż komunikat</button>
+
+@if (isSecondVisible()) {
+<app-zadanie2-message (hideRequested)="hideSecondComponent()"></app-zadanie2-message>
+}

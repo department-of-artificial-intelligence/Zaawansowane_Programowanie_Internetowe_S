@@ -1,0 +1,12 @@
+.btn {
+  padding: 8px 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+  .btn:hover {
+    background-color: #1d4ed8;
+  }

@@ -1,0 +1,26 @@
+<h2>Zadanie 5</h2>
+
+<div class="gallery-layout">
+  <div class="thumbnails-panel">
+    @for (photo of photos(); track photo.id; let idx = $index) {
+    <div class="thumbnail-item"
+         [class.selected]="selectedIndex() === idx"
+         (click)="selectPhoto(idx)">
+      <img [src]="photo.url" [alt]="photo.title" />
+      <span>{{ photo.title }}</span>
+    </div>
+    }
+  </div>
+
+  <div class="preview-panel">
+    @if (selectedPhoto(); as photo) {
+    <app-zadanie5-photo [photo]="photo"
+                        [canGoPrev]="canGoPrev()"
+                        [canGoNext]="canGoNext()"
+                        (prev)="prevPhoto()"
+                        (next)="nextPhoto()"></app-zadanie5-photo>
+    } @else {
+    <p class="placeholder">Kliknij wybraną miniaturę po lewej stronie, aby wyświetlić zdjęcie.</p>
+    }
+  </div>
+</div>

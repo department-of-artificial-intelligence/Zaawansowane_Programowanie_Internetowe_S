@@ -1,0 +1,43 @@
+.question-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  max-width: 420px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+  .question-box p {
+    margin: 0 0 12px 0;
+    font-weight: 500;
+  }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-yes,
+.btn-no {
+  padding: 6px 14px;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-yes {
+  background-color: #16a34a;
+}
+
+  .btn-yes:hover {
+    background-color: #15803d;
+  }
+
+.btn-no {
+  background-color: #dc2626;
+}
+
+  .btn-no:hover {
+    background-color: #b91c1c;
+  }

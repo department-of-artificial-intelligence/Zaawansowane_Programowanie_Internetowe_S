@@ -1,0 +1,13 @@
+<div class="photo-card">
+  <img [src]="photo().url" [alt]="photo().title" />
+  <p class="photo-title">{{ photo().title }}</p>
+
+  <div class="nav-buttons">
+    <button class="btn-nav" [disabled]="!canGoPrev()" (click)="onPrev()">
+      Poprzednie
+    </button>
+    <button class="btn-nav" [disabled]="!canGoNext()" (click)="onNext()">
+      Następne
+    </button>
+  </div>
+</div>

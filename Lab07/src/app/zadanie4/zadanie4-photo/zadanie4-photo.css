@@ -1,0 +1,19 @@
+.photo-card {
+  text-align: center;
+}
+
+  .photo-card img {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    margin: 0 auto 10px auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+
+.photo-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}

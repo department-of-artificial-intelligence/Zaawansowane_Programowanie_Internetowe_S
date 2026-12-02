@@ -1,0 +1,10 @@
+<h2>Zadanie 3</h2>
+<button class="btn-open" (click)="showQuestion()">Zadaj pytanie</button>
+
+@if (isQuestionVisible()) {
+<app-zadanie3-question (answered)="onAnswered($event)"></app-zadanie3-question>
+}
+
+@if (feedbackMessage()) {
+<p class="feedback">{{ feedbackMessage() }}</p>
+}
