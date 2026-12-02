@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { First } from "./first/first";
-import { Example } from './example/example';
+import { ContactList } from './components/contact-list/contact-list';
 @Component({
   selector: 'app-root',
-  imports: [First, Example],
+  imports: [ContactList],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
