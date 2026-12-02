@@ -1,0 +1,38 @@
+<ul>
+  @for (link of links(); track link) {
+    <li [class.editing]="link === editedLink()">
+      <div>
+        <a [href]="link.url" target="_blank" rel="noopener">{{ link.name }}</a>
+        <small>{{ link.description }}</small>
+      </div>
+      <button type="button" (click)="edit(link, form)">Edytuj</button>
+    </li>
+  }
+</ul>
+
+<form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+  <h3>{{ editedLink() ? 'Edycja strony' : 'Nowa strona' }}</h3>
+  <label>Nazwa:
+    <input type="text" name="name" [(ngModel)]="formData.name" required #name="ngModel"
+           [class.show-error]="showError(name, form)" />
+  </label>
+  @if (showError(name, form)) {
+    <div class="error">Nazwa strony jest wymagana</div>
+  }
+  <label>Adres:
+    <input type="text" name="url" [(ngModel)]="formData.url" placeholder="https://..." required #url="ngModel"
+           [class.show-error]="showError(url, form)" />
+  </label>
+  @if (showError(url, form)) {
+    <div class="error">Adres strony jest wymagany</div>
+  }
+  <label>Opis:
+    <textarea name="description" rows="2" [(ngModel)]="formData.description" required #description="ngModel"
+              [class.show-error]="showError(description, form)"></textarea>
+  </label>
+  @if (showError(description, form)) {
+    <div class="error">Opis strony jest wymagany</div>
+  }
+  <button type="submit">Zapisz</button>
+  <button type="button" (click)="clear(form)">Anuluj</button>
+</form>

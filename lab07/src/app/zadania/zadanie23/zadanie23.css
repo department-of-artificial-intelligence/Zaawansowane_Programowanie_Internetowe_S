@@ -1,0 +1,6 @@
+.summary { font-size: 18px; font-weight: bold; margin-bottom: 6px; }
+.add { display: flex; gap: 6px; margin-bottom: 8px; }
+.add input { flex: 1; border: 1px solid #888; border-radius: 4px; padding: 4px 8px; }
+.layout { display: flex; gap: 16px; align-items: flex-start; }
+.layout > * { flex: 1; min-width: 0; }
+.hint { color: #777; font-style: italic; }

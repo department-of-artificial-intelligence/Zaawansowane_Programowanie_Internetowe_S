@@ -1,0 +1,5 @@
+<button (click)="show()" [disabled]="isMessageShown()">Pokaż komunikat</button>
+
+@if (isMessageShown()) {
+  <app-z2-message (hideRequested)="hide()" />
+}

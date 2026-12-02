@@ -1,0 +1,17 @@
+<div class="layout">
+  <div class="thumbs">
+    @for (photo of photos; track photo.src; let i = $index) {
+      <div class="thumb" [class.selected]="i === selectedIndex()" (click)="select(i)">
+        <img [src]="photo.src" [alt]="photo.title" />
+      </div>
+    }
+  </div>
+
+  <div class="viewer">
+    @if (selectedPhoto(); as photo) {
+      <app-z6-photo-view [photo]="photo" />
+    } @else {
+      <p class="hint">Kliknij miniaturę, aby wyświetlić zdjęcie.</p>
+    }
+  </div>
+</div>

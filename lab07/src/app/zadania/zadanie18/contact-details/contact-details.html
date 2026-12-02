@@ -1,0 +1,25 @@
+<div class="card">
+  <header>Szczegóły kontaktu</header>
+  <div class="body">
+    <h2>{{ contact().firstName }} {{ contact().lastName }}</h2>
+    <!-- zadanie 20: w szczegółach ocena jest tylko do odczytu -->
+    <app-star-rating [value]="contact().rating" [readonly]="true" />
+    <p>Płeć: {{ contact().sex === 'Male' ? 'mężczyzna' : 'kobieta' }}</p>
+    @if (contact().age !== undefined && contact().age !== null) {
+      <p>Wiek: {{ contact().age }}</p>
+    }
+    <ul>
+      @for (email of contact().emails; track email) {
+        <li>
+          <a href="mailto:{{ email.value }}">{{ email.value }}</a>
+          <span class="badge">{{ email.category.name }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  <footer>
+    <button (click)="editRequested.emit()">Edytuj</button>
+    <button (click)="deleteRequested.emit()">Usuń</button>
+    <button (click)="closed.emit()">Zamknij</button>
+  </footer>
+</div>

@@ -1,0 +1,8 @@
+<figure>
+  <img [src]="photo().src" [alt]="photo().title" />
+  <figcaption>{{ photo().title }}</figcaption>
+</figure>
+<div class="nav">
+  <button (click)="goPrevious()">Poprzednie</button>
+  <button (click)="goNext()">Następne</button>
+</div>

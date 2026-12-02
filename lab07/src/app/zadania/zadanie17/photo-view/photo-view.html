@@ -1,0 +1,12 @@
+@if (photoService.selectedPhoto(); as photo) {
+  <figure>
+    <img [src]="photo.src" [alt]="photo.title" />
+    <figcaption>{{ photo.title }}</figcaption>
+  </figure>
+  <div class="nav">
+    <button (click)="photoService.previous()">Poprzednie</button>
+    <button (click)="photoService.next()">Następne</button>
+  </div>
+} @else {
+  <p class="hint">Kliknij miniaturę, aby wyświetlić zdjęcie.</p>
+}

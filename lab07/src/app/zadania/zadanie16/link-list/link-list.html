@@ -1,0 +1,16 @@
+<ul>
+  @for (link of linksService.links(); track link) {
+    <li [class.editing]="link === linksService.editedLink()">
+      <div>
+        <a [href]="link.url" target="_blank" rel="noopener">{{ link.name }}</a>
+        <small>{{ link.description }}</small>
+      </div>
+      <span class="actions">
+        <button (click)="linksService.startEdit(link)">Edytuj</button>
+        <button (click)="linksService.remove(link)">Usuń</button>
+      </span>
+    </li>
+  } @empty {
+    <li class="hint">Lista stron jest pusta</li>
+  }
+</ul>

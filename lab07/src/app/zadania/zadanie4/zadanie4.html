@@ -1,0 +1,17 @@
+<div class="layout">
+  <ul>
+    @for (link of links; track link.url) {
+      <li [class.selected]="link === selectedLink()" (click)="select(link)">
+        {{ link.name }}
+      </li>
+    }
+  </ul>
+
+  <div>
+    @if (selectedLink(); as link) {
+      <app-z4-link-details [link]="link" (closed)="detailsClosed()" />
+    } @else {
+      <p class="hint">Kliknij stronę na liście, aby zobaczyć szczegóły.</p>
+    }
+  </div>
+</div>

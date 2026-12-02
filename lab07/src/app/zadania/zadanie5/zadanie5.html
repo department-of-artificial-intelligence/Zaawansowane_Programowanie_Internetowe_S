@@ -1,0 +1,24 @@
+<div class="layout">
+  <ul>
+    @for (link of links(); track link.url) {
+      <li [class.selected]="link === selectedLink()" (click)="select(link)">
+        <span>{{ link.name }}</span>
+        <button (click)="askDelete(link, $event)">Usuń</button>
+      </li>
+    } @empty {
+      <li class="hint">Lista stron jest pusta</li>
+    }
+  </ul>
+
+  <div>
+    @if (linkToDelete(); as link) {
+      <app-z5-delete-confirm [link]="link" (decided)="deleteDecided($event)" />
+    } @else if (selectedLink(); as link) {
+      <app-z5-link-details [link]="link"
+                           (closed)="detailsClosed()"
+                           (deleteRequested)="askDelete(link)" />
+    } @else {
+      <p class="hint">Kliknij stronę na liście, aby zobaczyć szczegóły.</p>
+    }
+  </div>
+</div>

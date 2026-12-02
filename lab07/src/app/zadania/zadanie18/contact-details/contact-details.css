@@ -1,0 +1,7 @@
+.card { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
+header { background: #f3f3f3; padding: 6px 12px; font-weight: bold; }
+.body { padding: 8px 12px; }
+h2 { font-size: 22px; }
+a { color: #1a4fd6; text-decoration: underline; }
+.badge { background: #38bdf8; border-radius: 8px; padding: 0 6px; font-size: 12px; margin-left: 4px; }
+footer { display: flex; justify-content: flex-end; padding: 6px 12px; background: #f3f3f3; }

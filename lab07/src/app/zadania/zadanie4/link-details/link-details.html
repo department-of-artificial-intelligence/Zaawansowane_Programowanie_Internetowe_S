@@ -1,0 +1,6 @@
+<div class="card">
+  <h3>{{ link().name }}</h3>
+  <p><a [href]="link().url" target="_blank" rel="noopener">{{ link().url }}</a></p>
+  <p>{{ link().description }}</p>
+  <button (click)="close()">Zamknij</button>
+</div>

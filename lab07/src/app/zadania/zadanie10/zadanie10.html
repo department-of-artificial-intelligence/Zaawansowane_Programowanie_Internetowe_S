@@ -1,0 +1,25 @@
+<ul>
+  @for (link of links(); track link) {
+    <li>
+      <div>
+        <a [href]="link.url" target="_blank" rel="noopener">{{ link.name }}</a>
+        <small>{{ link.description }}</small>
+      </div>
+    </li>
+  }
+</ul>
+
+<form #form="ngForm" (ngSubmit)="save(form)">
+  <h3>Nowa strona</h3>
+  <label>Nazwa:
+    <input type="text" name="name" [(ngModel)]="newLink.name" />
+  </label>
+  <label>Adres:
+    <input type="text" name="url" [(ngModel)]="newLink.url" placeholder="https://..." />
+  </label>
+  <label>Opis:
+    <textarea name="description" rows="2" [(ngModel)]="newLink.description"></textarea>
+  </label>
+  <button type="submit">Zapisz</button>
+  <button type="button" (click)="clear(form)">Anuluj</button>
+</form>

@@ -1,0 +1,9 @@
+<button (click)="showQuestion()" [disabled]="isQuestionShown()">Zadaj pytanie</button>
+
+@if (isQuestionShown()) {
+  <app-z3-question (answered)="answered($event)" />
+}
+
+@if (answerMessage()) {
+  <p class="mt-2 font-bold">{{ answerMessage() }}</p>
+}

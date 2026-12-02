@@ -1,0 +1,17 @@
+<p class="summary">{{ summary() }}</p>
+
+<form class="add" (ngSubmit)="add()">
+  <input type="text" name="title" [(ngModel)]="newTitle" placeholder="Nowe zadanie..." />
+  <button type="submit">Dodaj</button>
+</form>
+
+<div class="layout">
+  <app-z23-todo-list [selectedId]="selectedId()" (selected)="selectedId.set($event)" />
+  <div>
+    @if (selectedTodo(); as todo) {
+      <app-z23-todo-details [todo]="todo" (closed)="selectedId.set(undefined)" />
+    } @else {
+      <p class="hint">Kliknij zadanie, aby zobaczyć szczegóły.</p>
+    }
+  </div>
+</div>

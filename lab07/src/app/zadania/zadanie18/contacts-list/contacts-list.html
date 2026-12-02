@@ -1,0 +1,64 @@
+<div class="layout">
+  <div class="card">
+    <div class="card-header">
+      <span>Lista kontaktów</span>
+      <span>
+        <button class="primary" (click)="showForm()">Dodaj</button>
+        <button (click)="toggleList()">{{ title() }}</button>
+      </span>
+    </div>
+    <div class="body">
+      <app-search />
+
+      @if (isListShown()) {
+        <ul>
+          @for (contact of contactService.contacts(); track contact.id; let idx = $index) {
+            <li [class.active]="contact.id === selectedId()" (click)="changeContact(contact)">
+              <div>
+                <div>{{ idx + 1 }}. {{ contact.firstName }} {{ contact.lastName }}</div>
+                <ul class="emails">
+                  @for (email of contact.emails; track email) {
+                    <li><a href="mailto:{{ email.value }}" (click)="$event.stopPropagation()">{{ email.value }}</a></li>
+                  }
+                </ul>
+                <!-- zadanie 19: [value] + (valueChange) to rozpisana postać [(value)] z model();
+                     rodzic odczytuje ocenę i zapisuje ją w usłudze -->
+                <div class="rating" (click)="$event.stopPropagation()">
+                  <app-star-rating [value]="contact.rating"
+                                   (valueChange)="contactService.setRating(contact.id, $event)" />
+                  <button class="small" (click)="contactService.setRating(contact.id, 0)">Wyzeruj ocenę</button>
+                </div>
+              </div>
+              <span class="icon">{{ contact.sex === 'Male' ? '👨' : '👩' }}</span>
+            </li>
+          } @empty {
+            <li class="empty">Lista kontaktów jest pusta</li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  <div>
+    @if (formMode() === 'create') {
+      <app-contact-form (closed)="formClosed()" />
+    }
+    @if (formMode() === 'edit' && selectedContact(); as contact) {
+      <app-contact-form [contact]="contact" (closed)="formClosed()" />
+    }
+    @if (!formMode()) {
+      @if (selectedContact(); as contact) {
+        <app-contact-details [contact]="contact"
+                             (closed)="contactClosed()"
+                             (editRequested)="startEdit()"
+                             (deleteRequested)="contactToDelete.set(contact)" />
+      }
+    }
+  </div>
+</div>
+
+@if (contactToDelete(); as contact) {
+  <app-confirm-dialog title="Usuwanie kontaktu"
+                      [message]="'Czy na pewno chcesz usunąć kontakt ' + contact.firstName + ' ' + contact.lastName + '?'"
+                      (decided)="deleteDecided($event)" />
+}

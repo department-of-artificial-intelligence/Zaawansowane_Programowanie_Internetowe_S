@@ -1,0 +1,7 @@
+.layout { display: flex; gap: 16px; align-items: flex-start; }
+.thumbs, .viewer { flex: 1; min-width: 0; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.thumb { padding: 6px; border-radius: 6px; background: #eee; cursor: pointer; }
+.thumb img { width: 80px; height: 60px; object-fit: cover; display: block; }
+.thumb.selected { background-color: #3b82f6; }
+.hint { color: #777; font-style: italic; }
