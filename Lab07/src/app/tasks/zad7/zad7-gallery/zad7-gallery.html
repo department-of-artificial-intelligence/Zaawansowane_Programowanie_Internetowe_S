@@ -1,0 +1,48 @@
+<!-- zadanie7 -->
+<div class="card m-4">
+  <div class="card-header">Zadanie 7 — Galeria zdjęć z nawigacją (Poprzednie / Następne)</div>
+  <div class="card-body">
+    <div class="row">
+      <!-- Lewa połowa: miniatury -->
+      <div class="col-6">
+        <div class="row g-2">
+          @for (photo of photos(); track photo.id; let idx = $index) {
+            <div class="col-6">
+              <div
+                class="p-2 border rounded text-center"
+                style="cursor: pointer"
+                [class.bg-warning]="idx === selectedIndex()"
+                (click)="selectPhoto(idx)"
+              >
+                <img
+                  [src]="photo.url"
+                  [alt]="photo.title"
+                  class="img-thumbnail mb-1"
+                  style="height: 90px; object-fit: cover"
+                />
+                <div class="small fw-semibold">{{ photo.title }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Prawa połowa: wybrane zdjęcie z przyciskami -->
+      <div class="col-6">
+        @if (selectedPhoto(); as photo) {
+          <app-zad7-photo-view
+            [photo]="photo"
+            [hasPrev]="hasPrev()"
+            [hasNext]="hasNext()"
+            (previous)="showPrevious()"
+            (next)="showNext()"
+          />
+        } @else {
+          <div class="alert alert-secondary">
+            Kliknij miniaturę po lewej stronie, aby wyświetlić zdjęcie.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="card m-4">
+  <div class="card-header">Zadanie 1</div>
+  <div class="card-body">
+    <button class="btn btn-primary" (click)="showSecond()">Pokaż drugi komponent</button>
+
+    @if (isSecondVisible()) {
+      <app-second />
+    }
+  </div>
+</div>

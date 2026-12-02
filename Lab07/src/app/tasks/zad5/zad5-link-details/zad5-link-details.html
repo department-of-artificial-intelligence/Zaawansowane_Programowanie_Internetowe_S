@@ -1,0 +1,14 @@
+<!-- zadanie5 -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <strong>Szczegóły strony</strong>
+    <button class="btn-close" (click)="onClose()" aria-label="Zamknij"></button>
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">{{ link().name }}</h5>
+    <p class="mb-2">
+      <a [href]="link().url" target="_blank" rel="noopener noreferrer">{{ link().url }}</a>
+    </p>
+    <p class="card-text text-muted">{{ link().description }}</p>
+  </div>
+</div>

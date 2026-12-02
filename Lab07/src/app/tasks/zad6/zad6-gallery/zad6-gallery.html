@@ -1,0 +1,42 @@
+<!-- zadanie6 -->
+<div class="card m-4">
+  <div class="card-header">Zadanie 6 — Galeria zdjęć</div>
+  <div class="card-body">
+    <div class="row">
+      <!-- Lewa połowa: miniatury -->
+      <div class="col-6">
+        <div class="row g-2">
+          @for (photo of photos(); track photo.id) {
+            <div class="col-6">
+              <div
+                class="p-2 border rounded text-center"
+                style="cursor: pointer"
+                [class.bg-warning]="photo === selectedPhoto()"
+                (click)="selectPhoto(photo)"
+              >
+                <img
+                  [src]="photo.url"
+                  [alt]="photo.title"
+                  class="img-thumbnail mb-1"
+                  style="height: 90px; object-fit: cover"
+                />
+                <div class="small fw-semibold">{{ photo.title }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Prawa połowa: wybrane zdjęcie w osobnym komponencie -->
+      <div class="col-6">
+        @if (selectedPhoto(); as photo) {
+          <app-zad6-photo-view [photo]="photo" />
+        } @else {
+          <div class="alert alert-secondary">
+            Kliknij miniaturę po lewej stronie, aby wyświetlić zdjęcie.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
