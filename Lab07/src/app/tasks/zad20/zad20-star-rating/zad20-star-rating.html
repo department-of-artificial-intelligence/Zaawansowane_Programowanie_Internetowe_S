@@ -1,0 +1,14 @@
+<!-- zadanie20 -->
+<div
+  class="d-inline-flex align-items-center gap-1"
+  [style.cursor]="readonly() ? 'default' : 'pointer'"
+  style="font-size: 1.5rem;">
+  @for (star of [1, 2, 3, 4, 5]; track star) {
+    <span
+      [class.text-warning]="star <= value()"
+      [class.text-secondary]="star > value()"
+      (click)="setValue(star)">
+      &#9733;
+    </span>
+  }
+</div>

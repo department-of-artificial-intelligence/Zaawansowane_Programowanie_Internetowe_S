@@ -1,0 +1,27 @@
+<!-- zadanie22 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 22 — Przycisk „Wyczyść formularz” (viewChild + NgForm.resetForm())
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-6">
+        <app-zad22-create-contact (contactCreated)="onContactCreated($event)" />
+      </div>
+      <div class="col-6">
+        <h6>Dodane kontakty:</h6>
+        <ul class="list-group">
+          @for (c of addedContacts(); track $index) {
+            <li class="list-group-item">
+              <strong>{{ c.firstName }} {{ c.lastName }}</strong> ({{ c.email }})
+            </li>
+          } @empty {
+            <li class="alert alert-secondary mb-0" style="list-style: none;">
+              Wypełnij formularz i kliknij „Zatwierdź” lub przetestuj przycisk „Wyczyść formularz”.
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

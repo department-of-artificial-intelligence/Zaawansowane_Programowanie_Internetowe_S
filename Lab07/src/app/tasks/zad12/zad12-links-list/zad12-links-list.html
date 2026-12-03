@@ -1,0 +1,45 @@
+<!-- zadanie12 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 12 — Lista stron z walidacją wymaganych pól
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <!-- Lewa kolumna: lista stron z przyciskiem Edytuj -->
+      <div class="col-6">
+        <ul class="list-group">
+          @for (link of links(); track link.id) {
+            <li
+              class="list-group-item d-flex justify-content-between align-items-start"
+              [class.list-group-item-warning]="link.id === editedLink()?.id">
+              <div class="me-2">
+                <div class="fw-bold">
+                  <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+                </div>
+                <small class="text-muted">{{ link.description }}</small>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                (click)="startEdit(link)">
+                Edytuj
+              </button>
+            </li>
+          } @empty {
+            <li class="alert alert-warning mb-0" style="list-style: none;">
+              Brak zapisanych stron.
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Prawa kolumna: formularz z walidacją -->
+      <div class="col-6">
+        <app-zad12-link-form
+          [editedLink]="editedLink()"
+          (linkSaved)="saveLink($event)"
+          (cancelled)="cancelEdit()" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<!-- zadanie9 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 9 — Dwa zsynchronizowane pola tekstowe (ngModel)
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-6">
+        <label for="zad9Input1" class="form-label">Pierwsze pole:</label>
+        <input
+          id="zad9Input1"
+          type="text"
+          class="form-control"
+          [(ngModel)]="sharedText"
+          placeholder="Wpisz tekst tutaj..." />
+      </div>
+
+      <div class="col-6">
+        <label for="zad9Input2" class="form-label">Drugie pole:</label>
+        <input
+          id="zad9Input2"
+          type="text"
+          class="form-control"
+          [(ngModel)]="sharedText"
+          placeholder="...lub tutaj" />
+      </div>
+    </div>
+  </div>
+</div>

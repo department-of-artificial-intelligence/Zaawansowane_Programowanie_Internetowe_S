@@ -1,0 +1,49 @@
+<!-- zadanie20 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 20 — StarRating z właściwością readonly = input(false)
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <!-- Lewa kolumna: lista kontaktów -->
+      <div class="col-6">
+        <ul class="list-group">
+          @for (contact of contactService.contacts(); track contact.id; let idx = $index) {
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+              style="cursor: pointer;"
+              [class.active]="contact.id === selectedContactId()"
+              (click)="selectContact(contact)">
+              <div>
+                <span>{{ idx + 1 }}. {{ contact.firstName }} {{ contact.lastName }}</span>
+                @if (!contact.canEdit) {
+                  <span class="badge text-bg-secondary ms-2">Brak edycji</span>
+                }
+              </div>
+              <span
+                class="badge"
+                [class.text-bg-warning]="contact.id !== selectedContactId()"
+                [class.text-bg-light]="contact.id === selectedContactId()">
+                {{ contact.rating }}/5 &#9733;
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Prawa kolumna: szczegóły kontaktu -->
+      <div class="col-6">
+        @if (selectedContact(); as contact) {
+          <app-zad20-contact-details
+            [contact]="contact"
+            (ratingChanged)="updateContactRating($event)"
+            (closed)="closeDetails()" />
+        } @else {
+          <div class="alert alert-secondary mb-0">
+            Wybierz kontakt z listy (Ala ma uprawnienia edycji, Tomasz i Cezary są tylko do odczytu).
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

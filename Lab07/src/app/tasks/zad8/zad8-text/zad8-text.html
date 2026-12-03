@@ -1,0 +1,21 @@
+<!-- zadanie8 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 8 — Pole tekstowe i paragraf (ngModel)
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <label for="zad8Input" class="form-label">Wpisz dowolny tekst:</label>
+      <input
+        id="zad8Input"
+        type="text"
+        class="form-control"
+        [(ngModel)]="text"
+        placeholder="Zacznij pisać..." />
+    </div>
+
+    <p class="mb-0">
+      <strong>Wprowadzony tekst:</strong> {{ text }}
+    </p>
+  </div>
+</div>

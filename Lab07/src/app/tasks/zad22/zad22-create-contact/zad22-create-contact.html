@@ -1,0 +1,125 @@
+<!-- zadanie22 -->
+<div class="card">
+  <header class="card-header">
+    <span class="card-title fw-bold">Dodawanie nowego kontaktu</span>
+  </header>
+  <form (ngSubmit)="submit(form)" #form="ngForm">
+    <div class="card-body">
+      <div class="mb-2">
+        <label for="zad22FirstName" class="form-label">Imię:</label>
+        <input
+          class="form-control"
+          [(ngModel)]="contact.firstName"
+          name="firstName"
+          required
+          maxlength="10"
+          zad22FirstLetter
+          #firstName="ngModel"
+          id="zad22FirstName"
+          [class.is-invalid]="!firstName.control.valid && firstName.control.dirty" />
+        @if (firstName.control.hasError('required') && firstName.control.dirty) {
+          <div class="invalid-feedback">Imię jest wymagane</div>
+        }
+        @if (firstName.control.hasError('FirstLetter') && firstName.control.dirty) {
+          <div class="invalid-feedback">Imię musi zaczynać się z dużej litery</div>
+        }
+      </div>
+
+      <div class="mb-2">
+        <label for="zad22LastName" class="form-label">Nazwisko:</label>
+        <input
+          class="form-control"
+          [(ngModel)]="contact.lastName"
+          name="lastName"
+          id="zad22LastName"
+          required
+          maxlength="10"
+          #lastName="ngModel"
+          [class.is-invalid]="!lastName.control.valid && lastName.control.dirty" />
+        @if (!lastName.control.valid && lastName.control.dirty) {
+          <div class="invalid-feedback">Błędnie wprowadzone nazwisko</div>
+        }
+      </div>
+
+      <div class="mb-2">
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="radio"
+            value="Female"
+            name="sex"
+            [(ngModel)]="contact.sex"
+            required
+            #sex="ngModel" />
+          <label class="form-check-label">Kobieta</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="radio"
+            value="Male"
+            name="sex"
+            [(ngModel)]="contact.sex" />
+          <label class="form-check-label">Mężczyzna</label>
+        </div>
+        @if (!sex.control.valid && sex.control.dirty) {
+          <div class="text-danger small">Musisz wybrać płeć</div>
+        }
+      </div>
+
+      <div class="row mb-2">
+        <label for="zad22Email" class="form-label">Email:</label>
+        <div class="col-7">
+          <input
+            class="form-control"
+            [(ngModel)]="contact.email"
+            name="email"
+            required
+            #email="ngModel"
+            id="zad22Email"
+            [class.is-invalid]="!email.control.valid && email.control.dirty" />
+          @if (!email.control.valid && email.control.dirty) {
+            <div class="invalid-feedback">Błędnie wprowadzony adres email</div>
+          }
+        </div>
+        <div class="col-5">
+          <select
+            class="form-select"
+            [(ngModel)]="contact.emailCategory"
+            name="emailCategory"
+            required
+            #emailCategory="ngModel"
+            id="zad22EmailCategory"
+            [class.is-invalid]="!emailCategory.control.valid && emailCategory.control.dirty">
+            <option value="">Wybierz kategorię</option>
+            @for (category of categories; track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+          @if (!emailCategory.control.valid && emailCategory.control.dirty) {
+            <div class="invalid-feedback">Musisz wybrać kategorię</div>
+          }
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <label for="zad22Age" class="form-label">Wiek:</label>
+        <input
+          class="form-control"
+          [(ngModel)]="contact.age"
+          name="age"
+          id="zad22Age"
+          type="number" />
+      </div>
+    </div>
+
+    <div class="card-footer d-flex justify-content-end gap-2">
+      <button class="btn btn-primary btn-sm" type="submit">
+        Zatwierdź
+      </button>
+      <button class="btn btn-outline-danger btn-sm" type="button" (click)="clearForm()">
+        Wyczyść formularz
+      </button>
+    </div>
+  </form>
+</div>

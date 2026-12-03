@@ -1,0 +1,48 @@
+<!-- zadanie10 -->
+<div class="card">
+  <div class="card-header">
+    <strong>Dodaj nową stronę</strong>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="save()">
+      <div class="mb-3">
+        <label for="zad10Name" class="form-label">Nazwa strony:</label>
+        <input
+          id="zad10Name"
+          name="name"
+          type="text"
+          class="form-control"
+          [(ngModel)]="name" />
+      </div>
+
+      <div class="mb-3">
+        <label for="zad10Url" class="form-label">Adres URL:</label>
+        <input
+          id="zad10Url"
+          name="url"
+          type="text"
+          class="form-control"
+          [(ngModel)]="url" />
+      </div>
+
+      <div class="mb-3">
+        <label for="zad10Description" class="form-label">Opis:</label>
+        <textarea
+          id="zad10Description"
+          name="description"
+          class="form-control"
+          rows="3"
+          [(ngModel)]="description"></textarea>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="submit" class="btn btn-primary">
+          Zapisz
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">
+          Anuluj
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

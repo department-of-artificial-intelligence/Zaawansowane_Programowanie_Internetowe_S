@@ -1,0 +1,75 @@
+<!-- zadanie16 -->
+<div class="card">
+  <div class="card-header">
+    <strong>{{ linksService.editedLink() ? 'Edytuj stronę' : 'Dodaj nową stronę' }}</strong>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="save(form)" #form="ngForm">
+      <div class="mb-3">
+        <label for="zad16Name" class="form-label">Nazwa strony:</label>
+        <input
+          id="zad16Name"
+          name="name"
+          type="text"
+          class="form-control"
+          required
+          #nameCtrl="ngModel"
+          [(ngModel)]="name"
+          [class.is-invalid]="!nameCtrl.valid && nameCtrl.dirty" />
+        @if (!nameCtrl.valid && nameCtrl.dirty) {
+          <div class="invalid-feedback">
+            Musisz podać nazwę strony.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="zad16Url" class="form-label">Adres URL:</label>
+        <input
+          id="zad16Url"
+          name="url"
+          type="text"
+          class="form-control"
+          required
+          #urlCtrl="ngModel"
+          [(ngModel)]="url"
+          [class.is-invalid]="!urlCtrl.valid && urlCtrl.dirty" />
+        @if (!urlCtrl.valid && urlCtrl.dirty) {
+          <div class="invalid-feedback">
+            Musisz podać adres URL strony.
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="zad16Description" class="form-label">Opis:</label>
+        <textarea
+          id="zad16Description"
+          name="description"
+          class="form-control"
+          rows="3"
+          required
+          #descCtrl="ngModel"
+          [(ngModel)]="description"
+          [class.is-invalid]="!descCtrl.valid && descCtrl.dirty"></textarea>
+        @if (!descCtrl.valid && descCtrl.dirty) {
+          <div class="invalid-feedback">
+            Musisz wprowadzić opis strony.
+          </div>
+        }
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="!form.valid">
+          Zapisz
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">
+          Anuluj
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

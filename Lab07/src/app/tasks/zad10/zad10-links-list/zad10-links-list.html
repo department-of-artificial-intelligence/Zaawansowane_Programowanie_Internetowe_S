@@ -1,0 +1,32 @@
+<!-- zadanie10 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 10 — Lista stron z formularzem dodawania
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <!-- Lewa kolumna: lista stron -->
+      <div class="col-6">
+        <ul class="list-group">
+          @for (link of links(); track link.id) {
+            <li class="list-group-item">
+              <div class="fw-bold">
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+              </div>
+              <small class="text-muted">{{ link.description }}</small>
+            </li>
+          } @empty {
+            <li class="alert alert-warning mb-0" style="list-style: none;">
+              Brak zapisanych stron.
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Prawa kolumna: formularz wstawiony do komponentu listy -->
+      <div class="col-6">
+        <app-zad10-link-form (linkSaved)="addLink($event)" />
+      </div>
+    </div>
+  </div>
+</div>

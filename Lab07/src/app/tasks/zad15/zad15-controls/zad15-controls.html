@@ -1,0 +1,38 @@
+<!-- zadanie15 -->
+<div class="card">
+  <div class="card-header">
+    <strong>Komponent 1: Modyfikacja stanu</strong>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <label for="zad15Input" class="form-label">Ustaw nowy tekst:</label>
+      <input
+        id="zad15Input"
+        type="text"
+        class="form-control"
+        [value]="stateService.value()"
+        (input)="onInput($event)" />
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-primary"
+        (click)="stateService.setValue('Witaj w Angular!')">
+        Ustaw „Witaj w Angular!”
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-success"
+        (click)="stateService.appendText(' +1')">
+        Dopisz „ +1”
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-danger"
+        (click)="stateService.reset()">
+        Wyczyść
+      </button>
+    </div>
+  </div>
+</div>

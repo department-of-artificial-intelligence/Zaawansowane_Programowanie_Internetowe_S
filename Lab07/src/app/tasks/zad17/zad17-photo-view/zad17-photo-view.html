@@ -1,0 +1,30 @@
+<!-- zadanie17 -->
+@if (galleryService.selectedPhoto(); as photo) {
+  <div class="card">
+    <div class="card-header">
+      <strong>{{ photo.title }}</strong>
+    </div>
+    <div class="card-body text-center">
+      <img [src]="photo.url" [alt]="photo.title" class="img-fluid rounded mb-3" />
+
+      <div class="d-flex justify-content-between">
+        <button
+          class="btn btn-outline-primary"
+          [disabled]="!galleryService.hasPrev()"
+          (click)="galleryService.showPrevious()">
+          &laquo; Poprzednie
+        </button>
+        <button
+          class="btn btn-outline-primary"
+          [disabled]="!galleryService.hasNext()"
+          (click)="galleryService.showNext()">
+          Następne &raquo;
+        </button>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="alert alert-secondary mb-0">
+    Kliknij miniaturę po lewej stronie, aby wyświetlić zdjęcie.
+  </div>
+}

@@ -1,0 +1,36 @@
+<!-- zadanie17 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 17 — Galeria zdjęć zarządzana przez usługę
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <!-- Lewa połowa: miniatury z usługi -->
+      <div class="col-6">
+        <div class="row g-2">
+          @for (photo of galleryService.photos(); track photo.id; let idx = $index) {
+            <div class="col-6">
+              <div
+                class="p-2 border rounded text-center"
+                style="cursor: pointer;"
+                [class.bg-warning]="idx === galleryService.selectedIndex()"
+                (click)="galleryService.selectPhoto(idx)">
+                <img
+                  [src]="photo.url"
+                  [alt]="photo.title"
+                  class="img-thumbnail mb-1"
+                  style="height: 90px; object-fit: cover;" />
+                <div class="small fw-semibold">{{ photo.title }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Prawa połowa: podgląd zdjęcia pobierający stan z usługi -->
+      <div class="col-6">
+        <app-zad17-photo-view />
+      </div>
+    </div>
+  </div>
+</div>

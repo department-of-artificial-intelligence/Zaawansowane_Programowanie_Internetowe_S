@@ -1,0 +1,22 @@
+<!-- zadanie14 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 14 — Stan obsługiwany przez usługę
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <label for="zad14Input" class="form-label">Wpisz dowolny tekst:</label>
+      <input
+        id="zad14Input"
+        type="text"
+        class="form-control"
+        [value]="textService.text()"
+        (input)="onInput($event)"
+        placeholder="Zacznij pisać..." />
+    </div>
+
+    <p class="mb-0">
+      <strong>Tekst odczytany z usługi:</strong> {{ textService.text() }}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<!-- zadanie21 -->
+<div class="card m-4">
+  <div class="card-header">
+    Zadanie 21 — Komponent Counter (input.required + output)
+  </div>
+  <div class="card-body">
+    <app-zad21-counter
+      [start]="5"
+      (limitReached)="onLimitReached($event)" />
+
+    @if (limitMessage()) {
+      <div class="alert alert-warning mt-3 mb-0">
+        {{ limitMessage() }}
+      </div>
+    }
+  </div>
+</div>
