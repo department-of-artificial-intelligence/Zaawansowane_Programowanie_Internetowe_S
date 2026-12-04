@@ -1,0 +1,158 @@
+.master-details {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 920px;
+}
+
+.left-column {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+  .link-row:hover {
+    border-color: #64748b;
+  }
+
+  .link-row.selected {
+    background-color: #38bdf8;
+    border-color: #0284c7;
+  }
+
+.favorite-link {
+  flex: 1;
+  padding: 4px;
+  text-decoration: none;
+  color: #1e293b;
+}
+
+.link-row.selected .favorite-link {
+  font-weight: bold;
+}
+
+.btn-delete {
+  padding: 5px 10px;
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+  .btn-delete:hover {
+    background-color: #dc2626;
+  }
+
+.empty-list {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #64748b;
+}
+
+.add-form {
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+  .add-form h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+  .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-save,
+.btn-cancel {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-save {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+  .btn-save:hover {
+    background-color: #1d4ed8;
+  }
+
+.btn-cancel {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+  .btn-cancel:hover {
+    background-color: #cbd5e1;
+  }
+
+.details-panel {
+  flex: 1.2;
+}
+
+.placeholder {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #64748b;
+}

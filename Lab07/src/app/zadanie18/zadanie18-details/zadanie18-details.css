@@ -1,0 +1,20 @@
+.details-card {
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+  .details-card h3 {
+    margin: 0 0 12px 0;
+    color: #0f172a;
+  }
+
+  .details-card p {
+    margin: 0 0 8px 0;
+    color: #334155;
+  }
+
+    .details-card p:last-child {
+      margin-bottom: 0;
+    }

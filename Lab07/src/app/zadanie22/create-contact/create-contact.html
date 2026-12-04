@@ -1,0 +1,109 @@
+<div class="form-card">
+  <h3>Dodawanie nowego kontaktu</h3>
+
+  <form (ngSubmit)="submit()">
+    <div class="form-group">
+      <label for="z22-firstName">Imię:</label>
+      <input id="z22-firstName"
+             name="firstName"
+             type="text"
+             [(ngModel)]="contact.firstName"
+             required
+             maxlength="10"
+             #firstName="ngModel"
+             [class.invalid]="!firstName.control.valid && firstName.control.dirty"
+             placeholder="np. Jan" />
+      @if (!firstName.control.valid && firstName.control.dirty) {
+      <span class="error-message">Podaj poprawne imię (maks. 10 znaków).</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="z22-lastName">Nazwisko:</label>
+      <input id="z22-lastName"
+             name="lastName"
+             type="text"
+             [(ngModel)]="contact.lastName"
+             required
+             maxlength="10"
+             #lastName="ngModel"
+             [class.invalid]="!lastName.control.valid && lastName.control.dirty"
+             placeholder="np. Kowalski" />
+      @if (!lastName.control.valid && lastName.control.dirty) {
+      <span class="error-message">Podaj poprawne nazwisko (maks. 10 znaków).</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <span class="group-label">Płeć:</span>
+      <div class="radio-row">
+        <label class="radio-option">
+          <input type="radio"
+                 name="sex"
+                 value="Female"
+                 [(ngModel)]="contact.sex"
+                 required
+                 #sex="ngModel" />
+          Kobieta
+        </label>
+        <label class="radio-option">
+          <input type="radio"
+                 name="sex"
+                 value="Male"
+                 [(ngModel)]="contact.sex" />
+          Mężczyzna
+        </label>
+      </div>
+      @if (!sex.control.valid && sex.control.dirty) {
+      <span class="error-message">Wybierz płeć.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="z22-email">Email:</label>
+      <div class="email-row">
+        <input id="z22-email"
+               name="email"
+               type="email"
+               [(ngModel)]="contact.email"
+               required
+               #email="ngModel"
+               [class.invalid]="!email.control.valid && email.control.dirty"
+               placeholder="np. jan.kowalski@example.com" />
+        <select id="z22-emailCategory"
+                name="emailCategory"
+                [(ngModel)]="contact.emailCategory"
+                required
+                #emailCategory="ngModel"
+                [class.invalid]="!emailCategory.control.valid && emailCategory.control.dirty">
+          <option value="">Wybierz kategorię</option>
+          @for (category of categories; track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+      @if (!email.control.valid && email.control.dirty) {
+      <span class="error-message">Adres email jest wymagany.</span>
+      }
+      @if (!emailCategory.control.valid && emailCategory.control.dirty) {
+      <span class="error-message">Wybierz kategorię adresu email.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="z22-age">Wiek:</label>
+      <input id="z22-age"
+             name="age"
+             type="number"
+             [(ngModel)]="contact.age"
+             placeholder="np. 28" />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Zatwierdź</button>
+      <button type="button" class="btn-clear" (click)="clearForm()">
+        Wyczyść formularz
+      </button>
+    </div>
+  </form>
+</div>

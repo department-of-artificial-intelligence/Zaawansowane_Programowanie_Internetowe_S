@@ -1,0 +1,71 @@
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+  .todo-item:hover {
+    border-color: #64748b;
+  }
+
+  .todo-item.selected {
+    background-color: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+  .checkbox-wrapper input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+.todo-title {
+  flex: 1;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.status-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+  .status-badge.done {
+    background-color: #dcfce7;
+    color: #166534;
+  }
+
+.empty-list {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #64748b;
+}

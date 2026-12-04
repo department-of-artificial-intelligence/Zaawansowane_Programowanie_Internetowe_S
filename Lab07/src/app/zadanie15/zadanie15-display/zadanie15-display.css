@@ -1,0 +1,17 @@
+.display-card {
+  padding: 14px 16px;
+  background-color: #f0f9ff;
+  border: 1px solid #7dd3fc;
+  border-radius: 8px;
+  color: #0c4a6e;
+}
+
+  .display-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+  }
+
+.counter-value {
+  margin: 0;
+  font-size: 18px;
+}

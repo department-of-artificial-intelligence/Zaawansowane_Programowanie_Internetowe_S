@@ -1,0 +1,107 @@
+<h2>Zadanie 16</h2>
+
+<div class="master-details">
+  <div class="left-column">
+    <ul class="link-list">
+      @for (link of linksService.links(); track link.id) {
+      <li class="link-row"
+          [class.selected]="selectedLink()?.id === link.id"
+          [class.editing]="editingLinkId() === link.id">
+        <a [href]="link.url"
+           class="favorite-link"
+           (click)="selectLink(link, $event)">
+          {{ link.name }}
+        </a>
+        <div class="row-actions">
+          <button type="button"
+                  class="btn-edit"
+                  (click)="startEdit(link, $event, form)">
+            Edytuj
+          </button>
+          <button type="button"
+                  class="btn-delete"
+                  (click)="requestDelete(link, $event)">
+            Usuń
+          </button>
+        </div>
+      </li>
+      } @empty {
+      <li class="empty-list">Brak zapisanych stron na liście.</li>
+      }
+    </ul>
+
+    <form class="add-form" #form="ngForm" (ngSubmit)="saveLink(form)">
+      <h3>
+        @if (editingLinkId() !== null) {
+        Edytuj stronę
+        } @else {
+        Dodaj nową stronę
+        }
+      </h3>
+
+      <div class="form-group">
+        <label for="z16-name">Nazwa strony:</label>
+        <input id="z16-name"
+               name="name"
+               type="text"
+               [(ngModel)]="formModel.name"
+               required
+               pattern=".*\S.*"
+               #name="ngModel"
+               [class.invalid]="!name.control.valid && name.control.dirty"
+               placeholder="np. Angular Blog" />
+        @if (!name.control.valid && name.control.dirty) {
+        <span class="error-message">Nazwa strony jest wymagana.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="z16-url">Adres URL:</label>
+        <input id="z16-url"
+               name="url"
+               type="text"
+               [(ngModel)]="formModel.url"
+               required
+               pattern=".*\S.*"
+               #url="ngModel"
+               [class.invalid]="!url.control.valid && url.control.dirty"
+               placeholder="np. https://blog.angular.dev" />
+        @if (!url.control.valid && url.control.dirty) {
+        <span class="error-message">Adres URL strony jest wymagany.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="z16-description">Opis strony:</label>
+        <textarea id="z16-description"
+                  name="description"
+                  rows="3"
+                  [(ngModel)]="formModel.description"
+                  required
+                  pattern=".*\S.*"
+                  #description="ngModel"
+                  [class.invalid]="!description.control.valid && description.control.dirty"
+                  placeholder="Krótki opis zawartości strony..."></textarea>
+        @if (!description.control.valid && description.control.dirty) {
+        <span class="error-message">Opis strony jest wymagany.</span>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="!form.valid">Zapisz</button>
+        <button type="button" class="btn-cancel" (click)="cancelForm(form)">Anuluj</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="details-panel">
+    @if (linkToDelete(); as target) {
+    <app-zadanie16-confirm [link]="target"
+                           (closed)="onConfirmClosed(form)"></app-zadanie16-confirm>
+    } @else if (selectedLink(); as link) {
+    <app-zadanie16-details [link]="link"></app-zadanie16-details>
+    } @else {
+    <p class="placeholder">Wybierz stronę z listy, aby wyświetlić szczegóły, lub edytuj wybraną pozycję.</p>
+    }
+  </div>
+</div>

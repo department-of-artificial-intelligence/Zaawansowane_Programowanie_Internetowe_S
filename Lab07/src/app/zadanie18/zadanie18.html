@@ -1,0 +1,27 @@
+<h2>Zadanie 18</h2>
+
+<div class="contacts-layout">
+  <div class="left-column">
+    <app-zadanie18-list [selectedContactId]="selectedContactId()"
+                        [editingContactId]="editingContact()?.id ?? null"
+                        (selectContact)="onSelectContact($event)"
+                        (editContact)="onEditContact($event)"
+                        (deleteContact)="onRequestDelete($event)"></app-zadanie18-list>
+
+    <app-zadanie18-form [contactToEdit]="editingContact()"
+                        (formClosed)="onFormClosed()"></app-zadanie18-form>
+  </div>
+
+  <div class="right-column">
+    @if (selectedContact(); as contact) {
+    <app-zadanie18-details [contact]="contact"></app-zadanie18-details>
+    } @else {
+    <p class="placeholder">Wybierz kontakt z listy po lewej stronie, aby wyświetlić jego szczegóły.</p>
+    }
+  </div>
+</div>
+
+@if (contactToDelete(); as target) {
+<app-zadanie18-confirm [contact]="target"
+                       (confirmed)="onDeleteConfirmed($event)"></app-zadanie18-confirm>
+}

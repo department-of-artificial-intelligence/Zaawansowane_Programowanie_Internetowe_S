@@ -1,0 +1,64 @@
+.details-card {
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+  .details-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+  .status-pill.done {
+    background-color: #dcfce7;
+    color: #166534;
+  }
+
+.task-title {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.task-description {
+  margin: 0 0 16px 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.details-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-close {
+  padding: 6px 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+  .btn-close:hover {
+    background-color: #1d4ed8;
+  }

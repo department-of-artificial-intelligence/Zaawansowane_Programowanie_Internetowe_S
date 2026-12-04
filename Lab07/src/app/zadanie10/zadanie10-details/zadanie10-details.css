@@ -1,0 +1,32 @@
+.details-card {
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+  .details-card h3 {
+    margin: 0 0 10px 0;
+    color: #0f172a;
+  }
+
+.details-url {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+}
+
+  .details-url a {
+    color: #2563eb;
+    text-decoration: none;
+    margin-left: 6px;
+  }
+
+    .details-url a:hover {
+      text-decoration: underline;
+    }
+
+.details-description {
+  margin: 0;
+  color: #334155;
+  line-height: 1.5;
+}

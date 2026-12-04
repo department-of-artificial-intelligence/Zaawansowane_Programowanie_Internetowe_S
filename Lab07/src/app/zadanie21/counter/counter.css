@@ -1,0 +1,61 @@
+.counter-card {
+  padding: 16px;
+  max-width: 340px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.counter-info {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.counter-value {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.counter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-inc,
+.btn-dec,
+.btn-reset {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-inc {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+  .btn-inc:hover {
+    background-color: #1d4ed8;
+  }
+
+.btn-dec {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+  .btn-dec:hover {
+    background-color: #b91c1c;
+  }
+
+.btn-reset {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+  .btn-reset:hover {
+    background-color: #cbd5e1;
+  }

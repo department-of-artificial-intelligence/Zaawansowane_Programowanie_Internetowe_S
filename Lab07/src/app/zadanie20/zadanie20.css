@@ -1,0 +1,22 @@
+.rating-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 940px;
+}
+
+.list-column {
+  flex: 1.25;
+}
+
+.details-column {
+  flex: 1.15;
+}
+
+.placeholder {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #64748b;
+}

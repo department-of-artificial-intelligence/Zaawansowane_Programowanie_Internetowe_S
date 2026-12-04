@@ -1,0 +1,33 @@
+<h2>Zadanie 7</h2>
+
+<div class="master-details">
+  <ul class="link-list">
+    @for (link of links(); track link.id) {
+    <li class="link-row" [class.selected]="selectedLink()?.id === link.id">
+      <a [href]="link.url"
+         class="favorite-link"
+         (click)="selectLink(link, $event)">
+        {{ link.name }}
+      </a>
+      <button type="button"
+              class="btn-delete"
+              (click)="requestDelete(link, $event)">
+        Usuń
+      </button>
+    </li>
+    } @empty {
+    <li class="empty-list">Brak zapisanych stron na liście.</li>
+    }
+  </ul>
+
+  <div class="details-panel">
+    @if (linkToDelete(); as target) {
+    <app-zadanie7-confirm [link]="target"
+                          (confirmed)="handleDeleteConfirmation($event)"></app-zadanie7-confirm>
+    } @else if (selectedLink(); as link) {
+    <app-zadanie7-details [link]="link"></app-zadanie7-details>
+    } @else {
+    <p class="placeholder">Wybierz stronę z listy, aby wyświetlić szczegóły, lub kliknij „Usuń”.</p>
+    }
+  </div>
+</div>

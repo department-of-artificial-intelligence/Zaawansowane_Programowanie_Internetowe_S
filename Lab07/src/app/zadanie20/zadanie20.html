@@ -1,0 +1,16 @@
+<h2>Zadanie 20</h2>
+
+<div class="rating-layout">
+  <div class="list-column">
+    <app-zadanie20-list [selectedContactId]="selectedContactId()"
+                        (selectContact)="onSelectContact($event)"></app-zadanie20-list>
+  </div>
+
+  <div class="details-column">
+    @if (selectedContact(); as contact) {
+    <app-zadanie20-details [contact]="contact"></app-zadanie20-details>
+    } @else {
+    <p class="placeholder">Wybierz kontakt z listy po lewej stronie, aby wyświetlić jego szczegóły i ocenę.</p>
+    }
+  </div>
+</div>

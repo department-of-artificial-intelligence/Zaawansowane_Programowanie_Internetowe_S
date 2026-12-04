@@ -1,0 +1,33 @@
+<div class="card">
+  <div class="card-header">
+    <h3>Lista kontaktów</h3>
+    <button type="button"
+            class="btn-reload"
+            [disabled]="isLoading()"
+            (click)="loadContacts()">
+      Odśwież
+    </button>
+  </div>
+
+  <div class="card-body">
+    @if (isLoading()) {
+    <p class="loading-message">Ładowanie...</p>
+    } @else {
+    <ul class="contacts-list">
+      @for (contact of contacts(); track contact.id; let idx = $index) {
+      <li class="contact-item">
+        <div class="contact-main">
+          <strong>{{ idx + 1 }}. {{ contact.firstName }} {{ contact.lastName }}</strong>
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </div>
+        <span class="sex-badge">
+          {{ contact.sex === 'Female' ? 'Kobieta' : 'Mężczyzna' }}
+        </span>
+      </li>
+      } @empty {
+      <li class="empty-message">Lista kontaktów jest pusta.</li>
+      }
+    </ul>
+    }
+  </div>
+</div>

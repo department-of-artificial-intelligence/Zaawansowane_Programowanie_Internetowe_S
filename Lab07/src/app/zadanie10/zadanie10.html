@@ -1,0 +1,71 @@
+<h2>Zadanie 10</h2>
+
+<div class="master-details">
+  <div class="left-column">
+    <ul class="link-list">
+      @for (link of links(); track link.id) {
+      <li class="link-row" [class.selected]="selectedLink()?.id === link.id">
+        <a [href]="link.url"
+           class="favorite-link"
+           (click)="selectLink(link, $event)">
+          {{ link.name }}
+        </a>
+        <button type="button"
+                class="btn-delete"
+                (click)="requestDelete(link, $event)">
+          Usuń
+        </button>
+      </li>
+      } @empty {
+      <li class="empty-list">Brak zapisanych stron na liście.</li>
+      }
+    </ul>
+
+    <form class="add-form" (ngSubmit)="saveLink()">
+      <h3>Dodaj nową stronę</h3>
+
+      <div class="form-group">
+        <label for="z10-name">Nazwa strony:</label>
+        <input id="z10-name"
+               name="name"
+               type="text"
+               [(ngModel)]="newLink.name"
+               placeholder="np. Angular Blog" />
+      </div>
+
+      <div class="form-group">
+        <label for="z10-url">Adres URL:</label>
+        <input id="z10-url"
+               name="url"
+               type="text"
+               [(ngModel)]="newLink.url"
+               placeholder="np. https://blog.angular.dev" />
+      </div>
+
+      <div class="form-group">
+        <label for="z10-description">Opis strony:</label>
+        <textarea id="z10-description"
+                  name="description"
+                  rows="3"
+                  [(ngModel)]="newLink.description"
+                  placeholder="Krótki opis zawartości strony..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save">Zapisz</button>
+        <button type="button" class="btn-cancel" (click)="cancelForm()">Anuluj</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="details-panel">
+    @if (linkToDelete(); as target) {
+    <app-zadanie10-confirm [link]="target"
+                           (confirmed)="handleDeleteConfirmation($event)"></app-zadanie10-confirm>
+    } @else if (selectedLink(); as link) {
+    <app-zadanie10-details [link]="link"></app-zadanie10-details>
+    } @else {
+    <p class="placeholder">Wybierz stronę z listy, aby wyświetlić szczegóły, lub dodaj nową stronę w formularzu.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="counter-card">
+  <p class="counter-info">
+    Wartość początkowa: <strong>{{ start() }}</strong>
+  </p>
+  <p class="counter-value">
+    Aktualny stan licznika: <strong>{{ count() }}</strong>
+  </p>
+
+  <div class="counter-actions">
+    <button type="button" class="btn-dec" (click)="decrement()">-1</button>
+    <button type="button" class="btn-inc" (click)="increment()">+1</button>
+    <button type="button" class="btn-reset" (click)="reset()">Reset</button>
+  </div>
+</div>

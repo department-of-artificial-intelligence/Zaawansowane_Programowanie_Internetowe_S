@@ -1,0 +1,14 @@
+<h2>Zadanie 14</h2>
+
+<div class="counter-box">
+  <p class="counter-value">
+    Aktualna wartość licznika: <strong>{{ counterService.count() }}</strong>
+  </p>
+
+  <div class="counter-actions">
+    <button type="button" class="btn-inc" (click)="modify(1)">+1</button>
+    <button type="button" class="btn-dec" (click)="modify(-1)">-1</button>
+    <button type="button" class="btn-inc" (click)="modify(2)">+2</button>
+    <button type="button" class="btn-dec" (click)="modify(-2)">-2</button>
+  </div>
+</div>

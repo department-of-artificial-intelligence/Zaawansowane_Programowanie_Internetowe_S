@@ -1,0 +1,57 @@
+.zadanie22-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 960px;
+}
+
+.contacts-column {
+  flex: 1.1;
+}
+
+  .contacts-column h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+.contacts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-card {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.contact-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: #0f172a;
+}
+
+.sex-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+}
+
+.contact-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #475569;
+}
+
+.form-column {
+  flex: 1.3;
+}

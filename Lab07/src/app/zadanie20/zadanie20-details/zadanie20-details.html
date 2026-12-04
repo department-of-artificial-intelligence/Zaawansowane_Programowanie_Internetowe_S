@@ -1,0 +1,32 @@
+<div class="details-card">
+  <div class="details-header">
+    <h3>{{ contact().firstName }} {{ contact().lastName }}</h3>
+    @if (!contact().canEdit) {
+    <span class="permission-tag">Brak uprawnień edycji</span>
+    }
+  </div>
+
+  <p><strong>Telefon:</strong> {{ contact().phone }}</p>
+  <p><strong>E-mail:</strong> {{ contact().email }}</p>
+
+  <div class="rating-section">
+    <span class="rating-label">Ocena kontaktu ({{ ratingValue() }}/5):</span>
+
+    <app-star-rating [(rating)]="ratingValue"
+                     [readonly]="!contact().canEdit"
+                     (ratingChange)="onRatingChange($event)"></app-star-rating>
+
+    @if (contact().canEdit) {
+    <button type="button"
+            class="btn-reset"
+            [disabled]="ratingValue() === 0"
+            (click)="resetRating()">
+      Wyzeruj ocenę
+    </button>
+    } @else {
+    <p class="readonly-hint">
+      Ten kontakt jest w trybie tylko do odczytu — nie możesz zmienić jego oceny.
+    </p>
+    }
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="dialog-backdrop" (click)="respond(false)">
+  <div class="dialog-box"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="z18-dialog-title"
+       (click)="$event.stopPropagation()">
+    <h3 id="z18-dialog-title">Potwierdzenie usunięcia kontaktu</h3>
+    <p>
+      Czy na pewno chcesz usunąć kontakt
+      <strong>{{ contact().firstName }} {{ contact().lastName }}</strong>?
+    </p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-confirm" (click)="respond(true)">
+        Tak, usuń
+      </button>
+      <button type="button" class="btn-cancel" (click)="respond(false)">
+        Anuluj
+      </button>
+    </div>
+  </div>
+</div>

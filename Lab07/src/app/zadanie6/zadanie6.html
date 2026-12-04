@@ -1,0 +1,24 @@
+<h2>Zadanie 6</h2>
+
+<div class="master-details">
+  <ul class="link-list">
+    @for (link of links(); track link.id) {
+    <li>
+      <a [href]="link.url"
+         class="favorite-link"
+         [class.selected]="selectedLink()?.id === link.id"
+         (click)="selectLink(link, $event)">
+        {{ link.name }}
+      </a>
+    </li>
+    }
+  </ul>
+
+  <div class="details-panel">
+    @if (selectedLink(); as link) {
+    <app-zadanie6-details [link]="link"></app-zadanie6-details>
+    } @else {
+    <p class="placeholder">Wybierz stronę z listy, aby wyświetlić jej opis i adres.</p>
+    }
+  </div>
+</div>

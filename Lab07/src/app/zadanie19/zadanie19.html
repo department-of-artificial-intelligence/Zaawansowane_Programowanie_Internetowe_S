@@ -1,0 +1,32 @@
+<h2>Zadanie 19</h2>
+
+<div class="rating-layout">
+  <div class="list-column">
+    <app-zadanie19-list [selectedContactId]="selectedContactId()"
+                        (selectContact)="onSelectContact($event)"></app-zadanie19-list>
+  </div>
+
+  <div class="details-column">
+    @if (selectedContact(); as contact) {
+    <div class="details-card">
+      <h3>{{ contact.firstName }} {{ contact.lastName }}</h3>
+      <p><strong>Telefon:</strong> {{ contact.phone }}</p>
+      <p><strong>E-mail:</strong> {{ contact.email }}</p>
+
+      <div class="rating-section">
+        <span class="rating-label">Ocena kontaktu ({{ currentRating() }}/5):</span>
+        <app-star-rating [(rating)]="currentRating"
+                         (ratingChange)="onRatingChange($event)"></app-star-rating>
+        <button type="button"
+                class="btn-reset"
+                [disabled]="currentRating() === 0"
+                (click)="resetRating()">
+          Wyzeruj ocenę
+        </button>
+      </div>
+    </div>
+    } @else {
+    <p class="placeholder">Wybierz kontakt z listy po lewej stronie, aby wyświetlić jego dane i ustawić ocenę.</p>
+    }
+  </div>
+</div>

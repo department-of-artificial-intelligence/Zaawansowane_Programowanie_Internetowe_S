@@ -1,0 +1,28 @@
+.limit-alert {
+  margin-top: 14px;
+  padding: 12px 16px;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  color: #92400e;
+  font-weight: 600;
+}
+
+.btn-close-alert {
+  padding: 4px 10px;
+  background-color: #f59e0b;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+  .btn-close-alert:hover {
+    background-color: #d97706;
+  }

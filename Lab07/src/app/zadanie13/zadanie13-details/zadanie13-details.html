@@ -1,0 +1,10 @@
+<div class="details-card">
+  <h3>{{ link().name }}</h3>
+  <p class="details-url">
+    <strong>Adres:</strong>
+    <a [href]="link().url" target="_blank" rel="noopener noreferrer">
+      {{ link().url }}
+    </a>
+  </p>
+  <p class="details-description">{{ link().description }}</p>
+</div>

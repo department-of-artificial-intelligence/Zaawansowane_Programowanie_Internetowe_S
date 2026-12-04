@@ -1,0 +1,21 @@
+@if (galleryService.selectedPhoto(); as photo) {
+<div class="photo-card">
+  <img [src]="photo.url" [alt]="photo.title" />
+  <p class="photo-title">{{ photo.title }}</p>
+
+  <div class="nav-buttons">
+    <button type="button"
+            class="btn-nav"
+            [disabled]="!galleryService.canGoPrev()"
+            (click)="galleryService.prevPhoto()">
+      Poprzednie
+    </button>
+    <button type="button"
+            class="btn-nav"
+            [disabled]="!galleryService.canGoNext()"
+            (click)="galleryService.nextPhoto()">
+      Następne
+    </button>
+  </div>
+</div>
+}

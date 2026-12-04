@@ -1,0 +1,13 @@
+<h2>Zadanie 21</h2>
+
+<app-counter [start]="initialCount"
+             (limitReached)="onLimitReached($event)"></app-counter>
+
+@if (limitMessage()) {
+<div class="limit-alert">
+  <span>{{ limitMessage() }}</span>
+  <button type="button" class="btn-close-alert" (click)="clearMessage()">
+    Zamknij
+  </button>
+</div>
+}

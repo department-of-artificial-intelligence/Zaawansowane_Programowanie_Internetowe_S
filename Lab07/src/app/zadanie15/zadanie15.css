@@ -1,0 +1,7 @@
+.zadanie15-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+  max-width: 600px;
+}

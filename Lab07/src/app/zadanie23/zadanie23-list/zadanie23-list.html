@@ -1,0 +1,22 @@
+<ul class="todo-list">
+  @for (task of todoService.todos(); track task.id) {
+  <li class="todo-item"
+      [class.selected]="selectedTaskId() === task.id"
+      [class.completed]="task.done"
+      (click)="onSelect(task)">
+    <label class="checkbox-wrapper" (click)="$event.stopPropagation()">
+      <input type="checkbox"
+             [checked]="task.done"
+             (change)="onToggleDone(task.id, $event)" />
+    </label>
+
+    <span class="todo-title">{{ task.title }}</span>
+
+    <span class="status-badge" [class.done]="task.done">
+      {{ task.done ? 'Wykonane' : 'Do zrobienia' }}
+    </span>
+  </li>
+  } @empty {
+  <li class="empty-list">Brak zadań na liście.</li>
+  }
+</ul>

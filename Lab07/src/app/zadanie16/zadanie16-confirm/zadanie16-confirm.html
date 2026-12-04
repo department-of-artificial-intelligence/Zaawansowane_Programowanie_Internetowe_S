@@ -1,0 +1,10 @@
+<div class="confirm-card">
+  <h3>Potwierdzenie usunięcia</h3>
+  <p>
+    Czy na pewno chcesz usunąć stronę <strong>{{ link().name }}</strong> z listy?
+  </p>
+  <div class="confirm-actions">
+    <button type="button" class="btn-confirm" (click)="confirmDelete()">Tak, usuń</button>
+    <button type="button" class="btn-cancel" (click)="cancelDelete()">Anuluj</button>
+  </div>
+</div>

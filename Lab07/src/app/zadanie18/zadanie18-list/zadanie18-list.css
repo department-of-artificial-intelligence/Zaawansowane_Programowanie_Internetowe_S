@@ -1,0 +1,86 @@
+.contacts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+  .contact-item:hover {
+    border-color: #64748b;
+  }
+
+  .contact-item.selected {
+    background-color: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+  .contact-item.editing {
+    outline: 2px solid #f59e0b;
+  }
+
+.contact-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.contact-phone {
+  font-size: 13px;
+  color: #475569;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 5px 10px;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+}
+
+  .btn-edit:hover {
+    background-color: #d97706;
+  }
+
+.btn-delete {
+  background-color: #ef4444;
+}
+
+  .btn-delete:hover {
+    background-color: #dc2626;
+  }
+
+.empty-list {
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #64748b;
+}

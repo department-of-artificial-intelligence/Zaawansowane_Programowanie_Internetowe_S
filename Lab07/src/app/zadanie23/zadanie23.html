@@ -1,0 +1,21 @@
+<h2>Zadanie 23</h2>
+
+<div class="progress-banner">
+  {{ progressLabel() }}
+</div>
+
+<div class="master-details">
+  <div class="list-column">
+    <app-zadanie23-list [selectedTaskId]="selectedTaskId()"
+                        (selectTask)="onSelectTask($event)"></app-zadanie23-list>
+  </div>
+
+  <div class="details-column">
+    @if (selectedTask(); as task) {
+    <app-zadanie23-details [task]="task"
+                           (closed)="onDetailsClosed()"></app-zadanie23-details>
+    } @else {
+    <p class="placeholder">Kliknij wybrane zadanie na liście, aby wyświetlić jego szczegóły.</p>
+    }
+  </div>
+</div>

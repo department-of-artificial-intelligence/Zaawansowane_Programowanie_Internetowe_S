@@ -1,0 +1,30 @@
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+
+  .input-group input {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+.output-paragraph {
+  min-height: 24px;
+  padding: 10px 12px;
+  max-width: 360px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #0f172a;
+  margin: 0;
+}

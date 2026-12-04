@@ -1,0 +1,29 @@
+<h2>Zadanie 22</h2>
+
+<div class="zadanie22-layout">
+  <div class="contacts-column">
+    <h3>Lista kontaktów</h3>
+    <ul class="contacts-list">
+      @for (contact of contacts(); track contact.id) {
+      <li class="contact-card">
+        <div class="contact-title">
+          <strong>{{ contact.firstName }} {{ contact.lastName }}</strong>
+          <span class="sex-tag">
+            {{ contact.sex === 'Female' ? 'Kobieta' : 'Mężczyzna' }}
+          </span>
+        </div>
+        <div class="contact-meta">
+          <span>{{ contact.email }} ({{ contact.emailCategory }})</span>
+          @if (contact.age !== null) {
+          <span>Wiek: {{ contact.age }}</span>
+          }
+        </div>
+      </li>
+      }
+    </ul>
+  </div>
+
+  <div class="form-column">
+    <app-create-contact (contactCreated)="onContactCreated($event)"></app-create-contact>
+  </div>
+</div>

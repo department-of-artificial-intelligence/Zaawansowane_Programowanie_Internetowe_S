@@ -1,0 +1,15 @@
+<div class="details-card">
+  <div class="details-header">
+    <h3>Szczegóły zadania</h3>
+    <span class="status-pill" [class.done]="task().done">
+      {{ task().done ? 'Wykonane' : 'W toku' }}
+    </span>
+  </div>
+
+  <p class="task-title">{{ task().title }}</p>
+  <p class="task-description">{{ task().description }}</p>
+
+  <div class="details-footer">
+    <button type="button" class="btn-close" (click)="close()">Zamknij</button>
+  </div>
+</div>

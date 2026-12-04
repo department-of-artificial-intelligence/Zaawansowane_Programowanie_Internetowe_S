@@ -1,0 +1,111 @@
+.card {
+  max-width: 520px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+  .card-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+.btn-reload {
+  padding: 6px 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+  .btn-reload:hover:not(:disabled) {
+    background-color: #1d4ed8;
+  }
+
+  .btn-reload:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+.card-body {
+  padding: 16px;
+}
+
+.loading-message {
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  background-color: #f0f9ff;
+  border: 1px dashed #7dd3fc;
+  border-radius: 6px;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.contacts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+  .contact-item:last-child {
+    margin-bottom: 0;
+  }
+
+.contact-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #0f172a;
+}
+
+  .contact-main a {
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+  }
+
+    .contact-main a:hover {
+      text-decoration: underline;
+    }
+
+.sex-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.empty-message {
+  padding: 12px;
+  color: #64748b;
+  text-align: center;
+}

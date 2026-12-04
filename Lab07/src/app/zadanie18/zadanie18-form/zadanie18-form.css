@@ -1,0 +1,84 @@
+.contact-form {
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+  .contact-form h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+  .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+  }
+
+  .form-group input {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .form-group input.invalid {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+.error-message {
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-save,
+.btn-cancel {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-save {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+  .btn-save:hover:not(:disabled) {
+    background-color: #1d4ed8;
+  }
+
+  .btn-save:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+.btn-cancel {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+  .btn-cancel:hover {
+    background-color: #cbd5e1;
+  }

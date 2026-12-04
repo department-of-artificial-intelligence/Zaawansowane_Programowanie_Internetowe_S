@@ -1,0 +1,31 @@
+.star-rating {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.star-btn {
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+
+  .star-btn:hover:not(:disabled) {
+    transform: scale(1.12);
+  }
+
+  .star-btn:disabled {
+    cursor: default;
+  }
+
+  .star-btn.filled {
+    color: #f59e0b;
+  }
+
+.star-rating.readonly .star-btn.filled {
+  color: #d97706;
+}
