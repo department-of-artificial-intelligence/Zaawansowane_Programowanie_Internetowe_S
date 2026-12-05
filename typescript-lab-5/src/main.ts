@@ -1,5 +1,21 @@
-import { Subscription, fromEvent, Observable } from "rxjs";
-import { map, scan, take, shareReplay } from "rxjs/operators";
+import {
+  Subscription,
+  fromEvent,
+  Observable,
+  combineLatest,
+  throwError,
+} from "rxjs";
+import {
+  map,
+  scan,
+  take,
+  shareReplay,
+  switchMap,
+  catchError,
+  retry,
+  filter,
+  delay,
+} from "rxjs/operators";
 
 //Zadanie 1
 const numbers: number[] = [1, 2, 3, 4, 5];
@@ -118,30 +134,120 @@ const app = new ClickCounterApp(
   "input2"
 );
 app.init();
-//Zadanie 12-13
+//Zadanie 12-14
 class App {
-   private input: HTMLInputElement;
+  private input: HTMLInputElement;
+  private inputLength: HTMLInputElement;
   private paragraph: HTMLParagraphElement;
-constructor(
-    inputId: string,
-  paragraphId : string
-  ) {
+  constructor(inputId: string, inputLengthId: string, paragraphId: string) {
     this.input = document.querySelector<HTMLInputElement>(`#${inputId}`)!;
-    this.paragraph = document.querySelector<HTMLParagraphElement>(`#${paragraphId}`)!;
+    this.inputLength = document.querySelector<HTMLInputElement>(
+      `#${inputLengthId}`
+    )!;
+    this.paragraph = document.querySelector<HTMLParagraphElement>(
+      `#${paragraphId}`
+    )!;
   }
-public start() {
+  public start() {
     this.paragraphShow();
-}
+  }
   private paragraphShow(): void {
-   fromEvent(this.input, "keyup")
-    .pipe(
-    map(_ => {if (this.input.value.length>=5){return this.input.value } else{return null}})
-    )
-    .subscribe((str: string)=>this.paragraph.innerHTML = str);
+    const text = fromEvent(this.input, "input").pipe(
+      map(() => this.input.value)
+    );
+    const length = fromEvent(this.inputLength, "input").pipe(
+      map(() => this.inputLength.value)
+    );
+    combineLatest([text, length])
+      .pipe(
+        map(([text, length]) => {
+          const minLength = Number(length);
+          if (length.trim() === "" || Number.isNaN(minLength)) {
+            return text;
+          }
+          return text.length > minLength ? text : "";
+        })
+      )
+      .subscribe((str: string) => (this.paragraph.innerHTML = str));
   }
 }
-let app1 = new App(
-  "input",
-  "paragraph"
-);
+let app1 = new App("input", "inputLength", "paragraph");
 app1.start();
+
+//Zadania 15-18
+class Pole {
+  private inputHeight: HTMLInputElement;
+  private inputWidth: HTMLInputElement;
+  private paragraph: HTMLParagraphElement;
+  constructor(inputId: string, inputLengthId: string, paragraphId: string) {
+    this.inputHeight = document.querySelector<HTMLInputElement>(`#${inputId}`)!;
+    this.inputWidth = document.querySelector<HTMLInputElement>(
+      `#${inputLengthId}`
+    )!;
+    this.paragraph = document.querySelector<HTMLParagraphElement>(
+      `#${paragraphId}`
+    )!;
+  }
+  public start() {
+    this.paragraphShow();
+  }
+  showError(error: Error) {
+    this.paragraph.innerHTML = error.message;
+  }
+
+  private paragraphShow(): void {
+    const height = fromEvent(this.inputHeight, "input").pipe(
+      map(() => this.inputHeight.value)
+    );
+    const width = fromEvent(this.inputWidth, "input").pipe(
+      map(() => this.inputWidth.value)
+    );
+    combineLatest([height, width])
+      .pipe(
+        filter(([h, w]) => h.trim() !== "" && w.trim() !== ""),
+        map(([height, width]) => {
+          const a = Number(height);
+          if (Number.isNaN(a)) {
+            throw new Error("Wysokość musi być liczbą");
+          }
+          const b = Number(width);
+          if (Number.isNaN(b)) {
+            throw new Error("Szerokość musi być liczbą");
+          }
+          return a * b;
+        }),
+        catchError((err: Error, caught) => {
+          this.showError(err);
+          return caught;
+        }),
+        retry(3)
+      )
+      .subscribe((str: number) => (this.paragraph.innerHTML = String(str)));
+  }
+}
+let pole = new Pole("height", "width", "paragraph1");
+pole.start();
+
+//Zadania 19-20
+class Sledz {
+  private box: HTMLDivElement;
+  constructor(boxId: string) {
+    this.box = document.querySelector<HTMLDivElement>(`#${boxId}`)!;
+  }
+  public start(): void {
+    fromEvent<MouseEvent>(document, "mousemove")
+      .pipe(
+        map((event: MouseEvent) => ({
+          x: event.clientX,
+          y: event.clientY,
+        })),
+        delay(100)
+      )
+      .subscribe((coords) => {
+        this.box.style.left = `${coords.x - 25}px`;
+        this.box.style.top = `${coords.y - 25}px`;
+      });
+  }
+}
+let sledz = new Sledz("box");
+sledz.start();
