@@ -1,0 +1,42 @@
+.duza-czcionka {
+  font-size: 20px;
+}
+.kolor-zielony {
+  color: green;
+  text-decoration: line-through;
+}
+.zaznaczony {
+  background-color: rgb(249, 205, 249);
+}
+.galeria {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.przyciski {
+  display: flex;
+  gap: 8px;
+}
+
+.komunikat {
+  color: #dc2626;
+  font-weight: bold;
+}
+.gwiazdki {
+  display: flex;
+  gap: 6px;
+  font-size: 36px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gwiazdka {
+  color: #d1d5db;
+  transition: color 0.15s;
+}
+
+.gwiazdka.aktywna {
+  color: #facc15;
+}

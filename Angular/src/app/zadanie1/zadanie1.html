@@ -1,0 +1,58 @@
+<h3>Zadania 1-4</h3>
+<p [class.duza-czcionka]="Duza()" [class.kolor-zielony]="Kolor()">{{ imie() }}</p>
+<button (click)="pokaz()">Pokaz imie i nazwisko</button>
+<button (click)="zmienCzcionke()">Zmien czcionke</button>
+<button (click)="zmienKolor()">Zmien kolor</button>
+
+<h3>Zadania 5-6</h3>
+@for (link of linki(); track link.url) {
+  <a [href]="link.url" [class.zaznaczony]="link.wybrany" (click)="KliknijLink(link)">{{
+    link.nazwa
+  }}</a>
+}
+
+<h3>Zadania 7-8</h3>
+<p>{{ licznik() }}</p>
+<button (click)="zmien(1)">+1</button>
+<button (click)="zmien(-1)">-1</button>
+<button (click)="zmien(2)">+2</button>
+<button (click)="zmien(-2)">-2</button>
+
+<h3>Zadania 9-11</h3>
+<div class="galeria">
+  <img [src]="zdjecia[indeks()]" alt="Zdjęcie z galerii" />
+
+  <p>Zdjęcie {{ indeks() + 1 }} z {{ zdjecia.length }}</p>
+
+  <div class="przyciski">
+    @if (indeks() > 0) {
+      <button (click)="poprzednie()" [disabled]="indeks() === 0">Poprzednie</button>
+    }
+    @if (indeks() < zdjecia.length - 1) {
+      <button (click)="nastepne()" [disabled]="indeks() === zdjecia.length - 1">Następne</button>
+    }
+  </div>
+
+  @if (komunikat()) {
+    <p class="komunikat">{{ komunikat() }}</p>
+  }
+</div>
+
+<h3>Zadanie 12</h3>
+<div class="gwiazdki">
+  @for (nr of [1, 2, 3, 4, 5]; track nr) {
+    <span class="gwiazdka" [class.aktywna]="nr <= ocena()" (click)="rate(nr)"> ★ </span>
+  }
+</div>
+
+<p>Aktualna ocena: {{ ocena() }} / 5</p>
+
+<h3>Zadanie 13</h3>
+<label for="celsjusz">Temperatura (C): </label>
+<input id="celsjusz" type="text" placeholder="np. 25" (input)="przelicz($event)" />
+
+@if (fahrenheit() !== null) {
+  <p>Temperatura w stopniach Fahrenheita: {{ fahrenheit() }} F</p>
+} @else {
+  <p class="komunikat">{{ komunikat2() }}</p>
+}
