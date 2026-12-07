@@ -1,16 +1,20 @@
 import { Component, signal } from '@angular/core';
+import { Zad02Komunikat } from './zad02-komunikat/zad02-komunikat';
 
 @Component({
-  imports: [],
   selector: 'app-zad02',
-  styleUrl: './zad02.css',
+  imports: [Zad02Komunikat],
   templateUrl: './zad02.html',
+  styleUrl: './zad02.css'
 })
 export class Zad02 {
-  protected readonly text = signal('');
-  protected readonly pClass = signal<string | undefined>(undefined);
+  protected isShown = signal(false);
 
-  protected showName() { this.text.set('Miłosz Jakubczak'); }
-  protected setBig() { this.pClass.set('big'); }
-  protected setGreen() { this.pClass.set('green'); }
+  protected show() {
+    this.isShown.set(true);
+  }
+
+  protected hide() {
+    this.isShown.set(false);
+  }
 }

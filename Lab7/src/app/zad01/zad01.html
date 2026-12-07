@@ -1,2 +1,5 @@
-<p>{{ text() }}</p>
-<button (click)="showName()">Pokaż imię</button>
+<button class="btn btn-primary" (click)="show()">Pokaż komunikat</button>
+
+@if(isShown()) {
+  <app-zad01-komunikat />
+}

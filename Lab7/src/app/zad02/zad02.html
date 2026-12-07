@@ -1,4 +1,5 @@
-<p [class]="pClass()">{{ text() }}</p>
-<button (click)="showName()">Pokaż imię</button>
-<button (click)="setBig()">20px</button>
-<button (click)="setGreen()">Zielony + przekreślony</button>
+<button class="btn btn-primary" (click)="show()">Pokaż komunikat</button>
+
+@if(isShown()) {
+  <app-zad02-komunikat (hide)="hide()" />
+}
