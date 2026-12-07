@@ -1,0 +1,9 @@
+.star {
+  font-size: 1.8rem;
+  color: lightgray;
+  cursor: pointer;
+}
+
+.filled {
+  color: gold;
+}
