@@ -3,8 +3,7 @@ using Application.Utilities;
 
 namespace Application.Repositories;
 
-public interface IUserRepository
-{
+public interface IUserRepository{
     void Add(User user);
     void Remove(User user);
     Option<User> GetById(Guid id);

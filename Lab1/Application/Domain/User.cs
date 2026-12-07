@@ -2,8 +2,7 @@ using Application.Utilities;
 
 namespace Application.Domain;
 
-public class User : Entity
-{
+public class User : Entity{
     public string UserName { get; private set; } = string.Empty;
     public string Password { get; private set; } = string.Empty;
     public UserRole Role { get; private set; } = UserRole.User;

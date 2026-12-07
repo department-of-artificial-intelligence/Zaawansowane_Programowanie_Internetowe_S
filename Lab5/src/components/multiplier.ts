@@ -1,5 +1,15 @@
 
-import { combineLatest, fromEvent, map, startWith, catchError, of,filter, switchMap, EMPTY} from "rxjs";
+import {
+    combineLatest,
+    fromEvent,
+    map,
+    startWith,
+    catchError,
+    of,
+    filter,
+    switchMap,
+    EMPTY
+} from "rxjs";
 
 export class InputMultiplier {
     private _paragraph: HTMLParagraphElement;
@@ -9,18 +19,39 @@ export class InputMultiplier {
 
     constructor() {
         this._wrapper = document.createElement("div");
+
         this._paragraph = document.createElement("p");
+
         this._firstInput = document.createElement("input");
         this._firstInput.type = "text";
+
         this._secondInput = document.createElement("input");
         this._secondInput.type = "text";
 
-        const firstInputSource$ = fromEvent(this._firstInput, "input").pipe(map(() => this._firstInput.value), startWith(this._firstInput.value));
-        const secondInputSource$ = fromEvent(this._secondInput, "input").pipe(map(() => this._secondInput.value), startWith(this._secondInput.value));
+        const firstInputSource$ = fromEvent(
+            this._firstInput,
+            "input"
+        ).pipe(
+            map(() => this._firstInput.value),
+            startWith(this._firstInput.value)
+        );
 
-        combineLatest([firstInputSource$,secondInputSource$])
+        const secondInputSource$ = fromEvent(
+            this._secondInput,
+            "input"
+        ).pipe(
+            map(() => this._secondInput.value),
+            startWith(this._secondInput.value)
+        );
+
+        combineLatest([
+            firstInputSource$,
+            secondInputSource$
+        ])
         .pipe(
-            filter(([first, second]) => first.trim() !== "" && second.trim() !== ""),
+            filter(([first, second]) =>
+                first.trim() !== "" && second.trim() !== ""
+            ),
             switchMap(([first, second]) =>
                 of([Number(first), Number(second)]).pipe(
                     map(([firstNumber, secondNumber]) => {
@@ -43,9 +74,15 @@ export class InputMultiplier {
                 )
             )
         )
-        .subscribe(result => this._paragraph.innerText = String(result));
+        .subscribe(result => {
+            this._paragraph.innerText = String(result);
+        });
 
-        this._wrapper.append(this._firstInput, this._secondInput, this._paragraph);
+        this._wrapper.append(
+            this._firstInput,
+            this._secondInput,
+            this._paragraph
+        );
     }
 
     public mount(container: HTMLElement): void {

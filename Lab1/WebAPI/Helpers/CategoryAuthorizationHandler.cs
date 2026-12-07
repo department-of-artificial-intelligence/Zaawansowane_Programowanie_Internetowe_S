@@ -7,14 +7,11 @@ namespace WebAPI.Helpers;
 
 public class CategoryOwnerOrAdminRequirement : IAuthorizationRequirement;
 
-public class CategoryAuthorizationHandler : AuthorizationHandler<CategoryOwnerOrAdminRequirement, Category>
-{
-    protected override Task HandleRequirementAsync( AuthorizationHandlerContext context, CategoryOwnerOrAdminRequirement requirement, Category resource)
-    {
+public class CategoryAuthorizationHandler : AuthorizationHandler<CategoryOwnerOrAdminRequirement, Category>{
+    protected override Task HandleRequirementAsync( AuthorizationHandlerContext context, CategoryOwnerOrAdminRequirement requirement, Category resource){
         var userId = context.User.FindFirstValue(JwtRegisteredClaimNames.Sub);
 
-        if (context.User.IsInRole("Admin") || resource.UserId.ToString() == userId)
-        {
+        if (context.User.IsInRole("Admin") || resource.UserId.ToString() == userId){
             context.Succeed(requirement);
         }
 

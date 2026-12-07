@@ -31,7 +31,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 Encoding.UTF8.GetBytes(builder.Configuration["ApplicationSettings:JWT_KEY"]!)),
             ValidateIssuer = false,
             ValidateAudience = false,
-            ValidateLifetime = true, // Must be true for Task 10 expiration to take effect
+            ValidateLifetime = true, 
             NameClaimType = "name",
             RoleClaimType = "role"
         };
@@ -44,7 +44,6 @@ builder.Services.AddAuthorizationBuilder()
 
 builder.Services.AddSingleton<IAuthorizationHandler, CategoryAuthorizationHandler>();
 
-// --- Database & Infrastructure ---
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("default"))
 );
@@ -53,24 +52,20 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ITokenGenerator, TokenGenerator>();
 builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();
 
-// --- Categories ---
 builder.Services.AddScoped<ICategoryQueries, CategoryQueries>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryUseCases, CategoryServices>();
 builder.Services.AddScoped<CategoryUniquenessChecker>();
 
-// --- Contacts ---
 builder.Services.AddScoped<IContactQueries, ContactQueries>();
 builder.Services.AddScoped<IContactRepository, ContactRepository>();
 builder.Services.AddScoped<IContactUseCases, ContactServices>();
 
-// --- Users ---
 builder.Services.AddScoped<IUserQueries, UserQueries>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserUseCases, UserServices>();
 builder.Services.AddScoped<UserUniquenessChecker>();
 
-// --- OpenAPI & Swagger ---
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<WebAPI.GlobalExceptionHandler>();
 
@@ -114,9 +109,6 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ==========================================
-// CATEGORIES
-// ==========================================
 var categoriesGroup = app.MapGroup("/api/categories")
     .WithTags("Kategorie")
     .RequireAuthorization();
@@ -209,9 +201,6 @@ categoriesGroup.MapDelete("/{id:guid}", async (
 .Produces(StatusCodes.Status403Forbidden)
 .Produces(StatusCodes.Status404NotFound);
 
-// ==========================================
-// CONTACTS
-// ==========================================
 var contactGroup = app.MapGroup("/api/contacts")
     .WithTags("Kontakty")
     .RequireAuthorization();
@@ -333,9 +322,6 @@ contactGroup.MapDelete("/important-dates", ([FromBody] RemoveImportantDateDto dt
 .Produces(StatusCodes.Status204NoContent)
 .Produces(StatusCodes.Status400BadRequest);
 
-// ==========================================
-// USERS
-// ==========================================
 var usersGroup = app.MapGroup("/api/users")
     .WithTags("Użytkownicy");
 
@@ -405,9 +391,6 @@ usersGroup.MapPut("/{id:guid}/role", (Guid id, UserRole role, IUserUseCases useC
 .Produces(StatusCodes.Status404NotFound)
 .RequireAuthorization("AdminOnly");
 
-// ==========================================
-// AUTHENTICATION
-// ==========================================
 var authGroup = app.MapGroup("/api/auth")
     .WithTags("Autentykacja");
 

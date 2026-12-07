@@ -8,9 +8,12 @@ export class InputTracker {
 
     constructor() {
         this._wrapper = document.createElement("div");
+
         this._paragraph = document.createElement("p");
+
         this._input = document.createElement("input");
         this._input.type = "text";
+
         this._lengthInput = document.createElement("input");
         this._lengthInput.type = "number";
         this._lengthInput.value = "0";
@@ -19,12 +22,20 @@ export class InputTracker {
             const trimmed = raw.trim();
             return trimmed === "" ? NaN : Number(trimmed);
         };
-        const inputSource$ = fromEvent(this._input, "input").pipe(map(() => this._input.value), startWith(this._input.value));
-        const lengthInputSource$ = fromEvent(this._lengthInput, "input").pipe(map(() => parseThreshold(this._lengthInput.value)),
-            startWith(parseThreshold(this._lengthInput.value)));
+
+        const inputSource$ = fromEvent(this._input, "input").pipe(
+            map(() => this._input.value),
+            startWith(this._input.value)
+        );
+
+        const lengthInputSource$ = fromEvent(this._lengthInput, "input").pipe(
+            map(() => parseThreshold(this._lengthInput.value)),
+            startWith(parseThreshold(this._lengthInput.value))
+        );
 
         combineLatest([inputSource$, lengthInputSource$])
-            .pipe(map(([text, minLength]) => {
+            .pipe(
+                map(([text, minLength]) => {
                     if (Number.isNaN(minLength)) {
                         return text;
                     }
@@ -34,9 +45,16 @@ export class InputTracker {
                     return text.length > minLength ? text : this._paragraph.innerText;
                 }),
                 distinctUntilChanged()
-            ).subscribe((nextText) => this._paragraph.innerText = nextText);
+            )
+            .subscribe((nextText) => {
+                this._paragraph.innerText = nextText;
+            });
 
-        this._wrapper.append(this._input, this._lengthInput, this._paragraph);
+        this._wrapper.append(
+            this._input,
+            this._lengthInput,
+            this._paragraph
+        );
     }
 
     public mount(container: HTMLElement): void {

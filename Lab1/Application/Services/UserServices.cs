@@ -9,8 +9,7 @@ using Application.Domain;
 namespace Application.Services;
 
 public class UserServices(IUserRepository userRepository, ITokenGenerator tokenGenerator, IPasswordHasher passwordHasher, IUnitOfWork unitOfWork, 
-	UserUniquenessChecker userUniquenessChecker) : IUserUseCases
-{
+	UserUniquenessChecker userUniquenessChecker) : IUserUseCases{
 
 	public Result<AddUserResult> AddUser(AddUserDto addUserDto) =>
         addUserDto.ToDomain().Bind(user => userUniquenessChecker.EnsureUnique(user.UserName).Map(_ => user))
