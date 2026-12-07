@@ -1,0 +1,9 @@
+<button class="btn btn-primary" (click)="show()">Zadaj pytanie</button>
+
+@if(isShown()) {
+  <app-zad03-pytanie (answer)="onAnswer($event)" />
+}
+
+@if(message()) {
+  <div class="alert alert-info mt-2">{{message()}}</div>
+}
