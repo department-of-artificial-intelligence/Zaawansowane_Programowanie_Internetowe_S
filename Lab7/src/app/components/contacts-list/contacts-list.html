@@ -1,31 +1,57 @@
-<div class="card m-4">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <span class="card-title mb-0">Lista kontaktów</span>
-    <button class="btn btn-primary" (click)="onClick()">{{title()}}</button>
-  </div>
-  <div class="card-body">
-    <app-search [resultsCount]="numberOfContacts()"
-                (search)="change($event)">
-    </app-search>
+<div class="row">
+  <div class="col-6">
+    <div class="card m-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="card-title mb-0">Lista kontaktów</span>
+        <button class="btn btn-primary" (click)="onClick()">{{title()}}</button>
+      </div>
+      <div class="card-body">
+        <app-search [resultsCount]="numberOfContacts()"
+                    (search)="change($event)">
+        </app-search>
 
-    @if(isListShown())
+        @if(isListShown())
+        {
+          <ul class="list-group">
+            @for(contact of displayedContacts(); track contact.id; let idx = $index)
+            {
+              <li class="list-group-item d-flex justify-content-between"
+                  [class.active]="contact === selectedContact()"
+                  (click)="changeContact(contact)">
+                <div>
+                  <div>{{idx+1}}. {{contact.firstName}} {{contact.lastName}}</div>
+                  <ul>
+                    @for(email of contact.emails; track email)
+                    {
+                      <li>
+                        <a href="mailto:{{email.value}}"
+                           [class.text-white]="contact === selectedContact()">
+                          {{email.value}}
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </div>
+                <img class="icon"
+                     [src]="contact.sex === 'Male' ? 'images/man.png' : 'images/woman.png'" />
+              </li>
+            }
+            @empty
+            {
+              <li class="alert alert-warning" style="list-style:none;">
+                Lista kontaktów jest pusta
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6">
+    @if(selectedContact(); as contact)
     {
-      <ul class="list-group">
-        @for(contact of displayedContacts(); track contact.id; let idx = $index)
-        {
-          <li class="list-group-item">
-            <img class="icon"
-                 [src]="contact.sex === 'Male' ? 'images/man.png' : 'images/woman.png'" />
-            {{idx+1}}. {{contact.firstName}} {{contact.lastName}}
-          </li>
-        }
-        @empty
-        {
-          <li class="alert alert-warning" style="list-style:none;">
-            Lista kontaktów jest pusta
-          </li>
-        }
-      </ul>
+      <app-contact-details [contact]="contact" (closed)="contactClosed()" />
     }
   </div>
 </div>

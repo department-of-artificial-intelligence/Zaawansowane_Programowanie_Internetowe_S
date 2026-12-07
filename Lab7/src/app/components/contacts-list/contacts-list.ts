@@ -3,10 +3,11 @@ import { Contact } from '../../Model/contact';
 import { Email } from '../../Model/email';
 import { createGuid } from '../../Model/guid';
 import { Search } from '../search/search';
+import { ContactDetails } from '../contact-details/contact-details';
 
 @Component({
   selector: 'app-contacts-list',
-  imports: [Search],
+  imports: [Search, ContactDetails],
   templateUrl: './contacts-list.html',
   styleUrl: './contacts-list.css',
 })
@@ -43,5 +44,15 @@ export class ContactsList implements OnInit {
 
   protected change(str: string) {
     this.searchTerm.set(str);
+  }
+
+  protected selectedContact = signal<Contact | undefined>(undefined);
+
+  protected changeContact(contact: Contact) {
+    this.selectedContact.set(contact);
+  }
+
+  protected contactClosed() {
+    this.selectedContact.set(undefined);
   }
 }
