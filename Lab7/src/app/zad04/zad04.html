@@ -1,0 +1,19 @@
+<div class="row">
+  <div class="col-6">
+    <ul class="list-group">
+      @for(link of links(); track link.url) {
+        <li class="list-group-item"
+            [class.active]="link === selected()"
+            (click)="select(link)">
+          {{link.name}}
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="col-6">
+    @if(selected(); as link) {
+      <app-zad04-szczegoly [link]="link" (closed)="closeDetails()" />
+    }
+  </div>
+</div>
