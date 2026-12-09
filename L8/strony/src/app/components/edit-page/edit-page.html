@@ -1,0 +1,19 @@
+<div class="card m-4">
+  <header class="card-header">Edytuj stronę</header>
+  <form #f="ngForm" (ngSubmit)="submit(f)">
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Tytuł</label>
+        <input class="form-control" name="title" required [(ngModel)]="page.title" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Adres URL</label>
+        <input class="form-control" name="url" required [(ngModel)]="page.url" />
+      </div>
+    </div>
+    <div class="card-footer d-flex justify-content-end">
+      <button type="submit" class="btn btn-primary">Zapisz</button>
+      <button type="button" class="btn btn-secondary ms-1" (click)="close()">Anuluj</button>
+    </div>
+  </form>
+</div>

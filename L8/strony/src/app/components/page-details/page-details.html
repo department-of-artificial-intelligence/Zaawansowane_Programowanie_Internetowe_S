@@ -1,0 +1,18 @@
+@if (page(); as p) {
+  <div class="card m-4">
+    <header class="card-header">
+      <span class="card-title">Szczegóły strony</span>
+    </header>
+    <div class="card-body">
+      <h2>{{p.title}}</h2>
+      <p>Id: {{p.id}}</p>
+      <p>Adres: <a [href]="p.url" target="_blank">{{p.url}}</a></p>
+    </div>
+    <div class="card-footer d-flex justify-content-end">
+      <button class="btn btn-primary" (click)="close()">Zamknij</button>
+    </div>
+  </div>
+}
+@else {
+  <div class="alert alert-warning m-4">Nie ma strony o takim identyfikatorze</div>
+}

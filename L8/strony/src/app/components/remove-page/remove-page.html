@@ -1,0 +1,12 @@
+@if (page(); as p) {
+  <div class="card m-4">
+    <header class="card-header">Usuwanie strony</header>
+    <div class="card-body">
+      Czy na pewno chcesz usunąć stronę <b>{{p.title}}</b>?
+    </div>
+    <div class="card-footer d-flex justify-content-end">
+      <button class="btn btn-danger" (click)="remove()">Tak, usuń</button>
+      <button class="btn btn-secondary ms-1" (click)="cancel()">Anuluj</button>
+    </div>
+  </div>
+}

@@ -1,0 +1,47 @@
+<div class="card m-4">
+  <header class="card-header">Dodaj nową stronę</header>
+  <form #f="ngForm" (ngSubmit)="submit(f)">
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Tytuł</label>
+        <input class="form-control" name="title" required
+               [(ngModel)]="page.title" #title="ngModel" />
+        @if (title.dirty && title.invalid) {
+          <div class="text-danger">Tytuł jest wymagany</div>
+        }
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Adres URL</label>
+        <input class="form-control" name="url" required
+               [(ngModel)]="page.url" #url="ngModel" />
+        @if (url.dirty && url.invalid) {
+          <div class="text-danger">Adres jest wymagany</div>
+        }
+      </div>
+    </div>
+    <div class="card-footer d-flex justify-content-end">
+      <button type="submit" class="btn btn-primary">Zapisz</button>
+      <button type="button" class="btn btn-secondary ms-1" (click)="close()">Zamknij</button>
+    </div>
+  </form>
+</div>
+
+<!-- Zadanie 7: okno dialogowe -->
+@if (isModalShown()) {
+  <div class="modal d-block" style="background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Uwaga</h5>
+        </div>
+        <div class="modal-body">
+          Masz niezapisane zmiany. Czy na pewno chcesz opuścić formularz?
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" (click)="confirmClose()">Tak</button>
+          <button class="btn btn-secondary" (click)="cancelClose()">Nie</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
