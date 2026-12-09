@@ -1,0 +1,49 @@
+<section>
+  <h2>Zadanie 4 (Kontakty – edycja i usuwanie przez routing)</h2>
+
+  <div class="layout">
+    <div class="card">
+      <div class="card-header">
+        <span>Lista kontaktów</span>
+        <span>
+          <button class="primary" routerLink="/zadanie4/contacts/create">Dodaj</button>
+          <button (click)="toggleList()">{{ title() }}</button>
+        </span>
+      </div>
+      <div class="body">
+        <app-search />
+
+        @if (isListShown()) {
+          <ul>
+            @for (contact of contactService.contacts(); track contact.id; let idx = $index) {
+              <!-- kliknięcie w kontakt = przejście do /zadanie4/contacts/:id;
+                   routerLinkActive podświetla go także na trasach /edit i /remove -->
+              <li [routerLink]="['/zadanie4/contacts', contact.id]" routerLinkActive="active">
+                <div>
+                  <div>{{ idx + 1 }}. {{ contact.firstName }} {{ contact.lastName }}</div>
+                  <ul class="emails">
+                    @for (email of contact.emails; track email) {
+                      <li><a href="mailto:{{ email.value }}" (click)="$event.stopPropagation()">{{ email.value }}</a></li>
+                    }
+                  </ul>
+                  <div class="rating" (click)="$event.stopPropagation()">
+                    <app-star-rating [value]="contact.rating"
+                                     (valueChange)="contactService.setRating(contact.id, $event)" />
+                    <button class="small" (click)="contactService.setRating(contact.id, 0)">Wyzeruj ocenę</button>
+                  </div>
+                </div>
+                <span class="icon">{{ contact.sex === 'Male' ? '👨' : '👩' }}</span>
+              </li>
+            } @empty {
+              <li class="empty">Lista kontaktów jest pusta</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+
+    <div>
+      <router-outlet />
+    </div>
+  </div>
+</section>

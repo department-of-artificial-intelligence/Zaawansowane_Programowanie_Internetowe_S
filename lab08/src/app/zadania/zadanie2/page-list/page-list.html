@@ -1,0 +1,13 @@
+<ul>
+  @for (page of pagesService.pages(); track page.id) {
+    <li>
+      <a [routerLink]="['/zadanie2/pages', page.id, 'details']">{{ page.name }}</a>
+      <span class="actions">
+        <button [routerLink]="['/zadanie2/pages', page.id, 'details']">Szczegóły</button>
+        <button [routerLink]="['/zadanie2/pages', page.id, 'remove']">Usuń</button>
+      </span>
+    </li>
+  } @empty {
+    <li class="hint">Lista stron jest pusta</li>
+  }
+</ul>

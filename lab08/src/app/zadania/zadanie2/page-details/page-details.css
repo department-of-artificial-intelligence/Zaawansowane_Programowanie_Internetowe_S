@@ -1,0 +1,5 @@
+.card { border: 1px solid #ccc; border-radius: 6px; padding: 10px 12px; background: #fafafa; }
+h3 { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+a { color: #1a4fd6; text-decoration: underline; word-break: break-all; }
+p { margin: 6px 0; }
+.hint { color: #777; font-style: italic; }

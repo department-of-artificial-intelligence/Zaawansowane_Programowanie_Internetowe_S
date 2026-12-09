@@ -1,0 +1,6 @@
+:host { display: block; max-width: 800px; margin: 0 auto; padding: 16px; font-family: sans-serif; }
+h1 { font-size: 28px; font-weight: bold; margin-bottom: 16px; }
+nav { display: flex; gap: 8px; margin-bottom: 16px; }
+nav a { padding: 6px 14px; border: 1px solid #ccc; border-radius: 6px; color: #1a4fd6; }
+nav a:hover { background: #f3f3f3; }
+nav a.active { background: #1a4fd6; border-color: #1a4fd6; color: white; }

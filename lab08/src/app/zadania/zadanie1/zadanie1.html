@@ -1,0 +1,14 @@
+<section>
+  <h2>Zadanie 1 (home / about / contact)</h2>
+
+  <div class="buttons">
+    <!-- względne ścieżki: home → /zadanie1/home itd. -->
+    <button routerLink="home" routerLinkActive="active">Home</button>
+    <button routerLink="about" routerLinkActive="active">About</button>
+    <button routerLink="contact" routerLinkActive="active">Contact</button>
+  </div>
+
+  <div class="content">
+    <router-outlet />
+  </div>
+</section>

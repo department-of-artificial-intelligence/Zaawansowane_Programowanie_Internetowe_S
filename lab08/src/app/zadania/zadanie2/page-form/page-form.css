@@ -1,0 +1,5 @@
+form { border: 1px solid #ccc; border-radius: 6px; padding: 8px 12px; background: #fafafa; }
+h3 { font-weight: bold; }
+label { display: block; margin-top: 6px; }
+input, textarea { border: 1px solid #888; border-radius: 4px; padding: 4px 8px; width: 100%; }
+.error { color: #c0392b; font-size: 14px; }

@@ -1,0 +1,28 @@
+@if (contact(); as contact) {
+  <div class="card">
+    <header>Szczegóły kontaktu</header>
+    <div class="body">
+      <h2>{{ contact.firstName }} {{ contact.lastName }}</h2>
+      <app-star-rating [value]="contact.rating" [readonly]="true" />
+      <p>Płeć: {{ contact.sex === 'Male' ? 'mężczyzna' : 'kobieta' }}</p>
+      @if (contact.age !== undefined && contact.age !== null) {
+        <p>Wiek: {{ contact.age }}</p>
+      }
+      <ul>
+        @for (email of contact.emails; track email) {
+          <li>
+            <a href="mailto:{{ email.value }}">{{ email.value }}</a>
+            <span class="badge">{{ email.category.name }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <footer>
+      <button [routerLink]="['/zadanie4/contacts', contact.id, 'edit']">Edytuj</button>
+      <button [routerLink]="['/zadanie4/contacts', contact.id, 'remove']">Usuń</button>
+      <button routerLink="/zadanie4/contacts">Zamknij</button>
+    </footer>
+  </div>
+} @else {
+  <p class="hint">Nie znaleziono kontaktu o podanym identyfikatorze.</p>
+}

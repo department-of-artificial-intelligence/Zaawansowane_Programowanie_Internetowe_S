@@ -1,0 +1,16 @@
+.card { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
+header { background: #f3f3f3; padding: 6px 12px; font-weight: bold; }
+.body { padding: 8px 12px; }
+label { display: block; margin-top: 6px; }
+input:not([type=radio]), select { border: 1px solid #888; border-radius: 4px; padding: 4px 8px; width: 100%; }
+.invalid { border-color: #c0392b !important; background: #fff5f5; }
+.radios { display: flex; gap: 16px; margin-top: 6px; }
+.radios label { margin: 0; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 2; }
+.row select { flex: 1; }
+.error { color: #c0392b; font-size: 14px; }
+footer { display: flex; align-items: center; padding: 6px 12px; background: #f3f3f3; }
+.spacer { flex: 1; }
+.primary { background: #2563eb; color: white; border-color: #2563eb; }
+.primary:hover { background: #1d4ed8; }

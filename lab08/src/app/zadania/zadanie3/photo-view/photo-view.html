@@ -1,0 +1,13 @@
+@if (photo(); as photo) {
+  <figure>
+    <img [src]="photo.src" [alt]="photo.title" />
+    <figcaption>{{ photo.title }} ({{ id() }} / {{ count }})</figcaption>
+  </figure>
+  <div class="nav">
+    <button [routerLink]="['/zadanie3/photos', previousId()]">Poprzednie</button>
+    <button [routerLink]="['/zadanie3/photos', nextId()]">Następne</button>
+  </div>
+} @else {
+  <p class="hint">Nie ma zdjęcia o numerze {{ id() }}.</p>
+  <button routerLink="/zadanie3/photos/1">Przejdź do pierwszego zdjęcia</button>
+}

@@ -1,0 +1,63 @@
+<div class="card">
+  <header>{{ contact() ? 'Edycja kontaktu' : 'Dodawanie nowego kontaktu' }}</header>
+  <form #f="ngForm" (ngSubmit)="submit()" novalidate>
+    <div class="body">
+      <label for="firstName">Imię:</label>
+      <input id="firstName" name="firstName" [(ngModel)]="data.firstName"
+             required maxlength="10" firstLetter #firstName="ngModel"
+             [class.invalid]="showError(firstName, f)" />
+      @if (showError(firstName, f)) {
+        @if (firstName.hasError('required')) { <div class="error">Imię jest wymagane</div> }
+        @if (firstName.hasError('maxlength')) { <div class="error">Imię może mieć najwyżej 10 znaków</div> }
+        @if (firstName.hasError('FirstLetter')) { <div class="error">Imię musi zaczynać się z dużej litery</div> }
+      }
+
+      <label for="lastName">Nazwisko:</label>
+      <input id="lastName" name="lastName" [(ngModel)]="data.lastName"
+             required maxlength="10" #lastName="ngModel" [class.invalid]="showError(lastName, f)" />
+      @if (showError(lastName, f)) {
+        @if (lastName.hasError('required')) { <div class="error">Nazwisko jest wymagane</div> }
+        @if (lastName.hasError('maxlength')) { <div class="error">Nazwisko może mieć najwyżej 10 znaków</div> }
+      }
+
+      <div class="radios">
+        <label><input type="radio" name="sex" value="Female" [(ngModel)]="data.sex" required #sex="ngModel" /> Kobieta</label>
+        <label><input type="radio" name="sex" value="Male" [(ngModel)]="data.sex" /> Mężczyzna</label>
+      </div>
+      @if (showError(sex, f)) { <div class="error">Musisz wybrać płeć</div> }
+
+      <label for="email">Email:</label>
+      <div class="row">
+        <input id="email" name="email" type="email" [(ngModel)]="data.email"
+               required email #email="ngModel" [class.invalid]="showError(email, f)" />
+        <select name="emailCategory" [(ngModel)]="data.emailCategory" required #emailCategory="ngModel"
+                [class.invalid]="showError(emailCategory, f)">
+          <option value="">Wybierz kategorię</option>
+          @for (category of contactService.categories; track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+      @if (showError(email, f)) { <div class="error">Błędnie wprowadzony adres email</div> }
+      @if (showError(emailCategory, f)) { <div class="error">Musisz wybrać kategorię</div> }
+
+      <label for="age">Wiek:</label>
+      <input id="age" name="age" type="number" [(ngModel)]="data.age" min="0" max="150" #age="ngModel"
+             [class.invalid]="showError(age, f)" />
+      @if (showError(age, f)) { <div class="error">Wiek musi być z zakresu 0–150</div> }
+    </div>
+
+    <footer>
+      <button type="button" (click)="clearForm()">Wyczyść formularz</button>
+      <span class="spacer"></span>
+      <button type="submit" class="primary">Zatwierdź</button>
+      <button type="button" (click)="close()">Zamknij</button>
+    </footer>
+  </form>
+</div>
+
+@if (isModalShown()) {
+  <app-confirm-dialog title="Anulowanie wprowadzania danych"
+                      message="Czy na pewno chcesz przerwać wprowadzanie danych kontaktu?"
+                      (decided)="closeDecided($event)" />
+}

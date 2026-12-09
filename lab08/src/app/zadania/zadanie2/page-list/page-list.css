@@ -1,0 +1,5 @@
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 8px; border-bottom: 1px solid #eee; }
+a { color: #1a4fd6; text-decoration: underline; }
+.actions { white-space: nowrap; }
+.hint { color: #777; font-style: italic; }

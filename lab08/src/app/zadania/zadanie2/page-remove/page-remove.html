@@ -1,0 +1,10 @@
+@if (page(); as page) {
+  <div class="confirm">
+    <p>Czy na pewno chcesz usunąć stronę <strong>{{ page.name }}</strong>?</p>
+    <button (click)="decide(true)">Tak, usuń</button>
+    <button (click)="decide(false)">Nie</button>
+  </div>
+} @else {
+  <p class="hint">Nie znaleziono strony o podanym identyfikatorze.</p>
+  <button routerLink="/zadanie2/pages">Wróć do listy</button>
+}

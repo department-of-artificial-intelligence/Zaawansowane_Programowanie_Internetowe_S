@@ -1,0 +1,11 @@
+@if (page(); as page) {
+  <div class="card">
+    <h3>{{ page.name }}</h3>
+    <p><a [href]="page.url" target="_blank" rel="noopener">{{ page.url }}</a></p>
+    <p>{{ page.description }}</p>
+    <p class="note">Identyfikator z adresu (input): {{ id() }}</p>
+    <button routerLink="/zadanie5">Zamknij</button>
+  </div>
+} @else {
+  <p class="hint">Nie znaleziono strony o identyfikatorze {{ id() }}.</p>
+}
