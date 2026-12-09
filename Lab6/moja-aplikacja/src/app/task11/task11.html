@@ -1,0 +1,7 @@
+<img class="photo" [src]="photos[index()]" alt="Zdjęcie" />
+@if (index() > 0) {
+  <button (click)="previous()">Poprzednie</button>
+}
+@if (index() < photos.length - 1) {
+  <button (click)="next()">Następne</button>
+}

@@ -1,0 +1,3 @@
+@for (star of stars; track star) {
+  <button [class]="star <= rating() ? 'star active' : 'star'" (click)="rate(star)">★</button>
+}

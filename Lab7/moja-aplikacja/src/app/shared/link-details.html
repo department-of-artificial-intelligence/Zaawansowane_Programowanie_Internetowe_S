@@ -1,0 +1,11 @@
+<div class="card">
+  <div class="card-header">Szczegóły strony</div>
+  <div class="card-body">
+    <h5>{{ link().name }}</h5>
+    <p><a [href]="link().url" target="_blank">{{ link().url }}</a></p>
+    <p>{{ link().description }}</p>
+  </div>
+  <div class="card-footer d-flex justify-content-end">
+    <button class="btn btn-primary" (click)="closed.emit()">Zamknij</button>
+  </div>
+</div>

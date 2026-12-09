@@ -1,0 +1,22 @@
+<div class="box">
+  <h2>Lista stron</h2>
+
+  @if (pages.length === 0) {
+  <p>Brak stron na liście. Dodaj pierwszą stronę w zakładce „Dodaj stronę”.</p>
+  } @else {
+  <ul class="page-list">
+    @for (page of pages; track page.id) {
+    <li class="page-item">
+      <div>
+        <strong>#{{ page.id }} — {{ page.title }}</strong>
+        <div class="meta">Adres: {{ page.slug }} | {{ page.description }}</div>
+      </div>
+      <div class="actions">
+        <a [routerLink]="['/pages', page.id, 'details']">Szczegóły</a>
+        <a [routerLink]="['/pages', page.id, 'remove']" class="danger">Usuń</a>
+      </div>
+    </li>
+    }
+  </ul>
+  }
+</div>

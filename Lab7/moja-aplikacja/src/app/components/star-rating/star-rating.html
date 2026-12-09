@@ -1,0 +1,4 @@
+@for (star of [1, 2, 3, 4, 5]; track star) {
+  <span (click)="setValue(star)"
+        [class.filled]="star <= value()">&#9733;</span>
+}

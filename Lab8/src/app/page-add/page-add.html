@@ -1,0 +1,27 @@
+<div class="box">
+  <h2>Dodaj nową stronę</h2>
+
+  <form (ngSubmit)="onSubmit()" class="form">
+    <label>
+      Tytuł strony:
+      <input type="text" name="title" [(ngModel)]="title" required placeholder="np. Regulamin">
+    </label>
+
+    <label>
+      Ścieżka (slug):
+      <input type="text" name="slug" [(ngModel)]="slug" required placeholder="np. /regulamin">
+    </label>
+
+    <label>
+      Krótki opis:
+      <input type="text" name="description" [(ngModel)]="description" placeholder="Krótki opis strony">
+    </label>
+
+    <label>
+      Treść strony:
+      <textarea name="content" [(ngModel)]="content" rows="4" placeholder="Treść..."></textarea>
+    </label>
+
+    <button type="submit">Zapisz stronę</button>
+  </form>
+</div>

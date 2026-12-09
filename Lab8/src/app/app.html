@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>Aplikacja Lab8</h1>
+
+  <nav class="nav-buttons">
+    <button routerLink="/pages" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Lista stron
+    </button>
+    <button routerLink="/add" routerLinkActive="active">
+      Dodaj stronę
+    </button>
+    <button routerLink="/home" routerLinkActive="active">
+      Home
+    </button>
+    <button routerLink="/about" routerLinkActive="active">
+      About
+    </button>
+    <button routerLink="/contact" routerLinkActive="active">
+      Contact
+    </button>
+  </nav>
+
+  <hr>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,18 @@
+<div class="box">
+  @if (page) {
+  <h2>Szczegóły strony: {{ page.title }}</h2>
+  <p><strong>ID:</strong> {{ page.id }}</p>
+  <p><strong>Adres / Slug:</strong> {{ page.slug }}</p>
+  <p><strong>Opis:</strong> {{ page.description }}</p>
+  <p><strong>Treść:</strong> {{ page.content }}</p>
+
+  <div class="actions">
+    <a [routerLink]="['/pages', page.id, 'remove']" class="danger">Usuń tę stronę</a>
+    <a routerLink="/pages">Wróć do listy</a>
+  </div>
+  } @else {
+  <h2>Nie znaleziono strony</h2>
+  <p>Strona o podanym identyfikatorze nie istnieje.</p>
+  <a routerLink="/pages">Wróć do listy</a>
+  }
+</div>

@@ -1,0 +1,155 @@
+<div class="card m-4">
+    <header class="card-header">
+        <span class="card-title">
+            @if (editedContact()) {
+                Edycja kontaktu
+            } @else {
+                Dodawanie nowego kontaktu
+            }
+        </span>
+    </header>
+    <form (ngSubmit)="submit(form)" #form="ngForm">
+        <div class="card-body">
+            <div class="row">
+                <label for="firstName" class="control-label">Imię:</label>
+                <div class="col-12">
+                    <input class="form-control"
+                           [(ngModel)]="contact.firstName"
+                           name="firstName"
+                           required maxlength="10" firstLetter
+                           #firstName="ngModel"
+                           id="firstName"
+                           [class.is-invalid]="!firstName.control.valid && firstName.control.dirty"
+                           [class.is-valid]="firstName.control.valid && firstName.control.dirty" />
+                    @if ((firstName.control.hasError('required') || firstName.control.hasError('maxlength'))
+                         && firstName.control.dirty) {
+                        <div class="invalid-feedback">
+                            Błędnie wprowadzone imię
+                        </div>
+                    }
+                    @if (firstName.control.hasError('FirstLetter')
+                         && firstName.control.dirty) {
+                        <div class="invalid-feedback">
+                            Imię musi zaczynać się z dużej litery
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <label for="lastName" class="control-label">Nazwisko:</label>
+                <div class="col-12">
+                    <input class="form-control"
+                           [(ngModel)]="contact.lastName"
+                           name="lastName"
+                           id="lastName"
+                           required maxlength="10"
+                           #lastName="ngModel" />
+                    @if (!lastName.control.valid && lastName.control.dirty) {
+                        <div class="text-danger">Błędnie wprowadzone nazwisko</div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio"
+                               value="Female" name="sex"
+                               [(ngModel)]="contact.sex"
+                               required #sex="ngModel" />
+                        <label class="form-check-label">Kobieta</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio"
+                               value="Male" name="sex"
+                               [(ngModel)]="contact.sex" />
+                        <label class="form-check-label">Mężczyzna</label>
+                    </div>
+                    @if (!sex.control.valid && sex.control.dirty) {
+                        <div class="text-danger">Musisz wybrać płeć</div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <label for="email" class="control-label">Email:</label>
+                <div class="col-8">
+                    <input class="form-control"
+                           [(ngModel)]="contact.email"
+                           name="email"
+                           required email
+                           #email="ngModel"
+                           id="email" />
+                </div>
+                <div class="col-4">
+                    <select class="form-select"
+                            [(ngModel)]="contact.emailCategory"
+                            name="emailCategory"
+                            required #emailCategory="ngModel"
+                            id="email-category">
+                        <option value="">Wybierz kategorię</option>
+                        @for (category of categories; track category) {
+                            <option [value]="category.id">{{category.name}}</option>
+                        }
+                    </select>
+                </div>
+                @if (!emailCategory.control.valid && emailCategory.control.dirty) {
+                    <div class="text-danger">Musisz wybrać kategorię</div>
+                }
+                @if (!email.control.valid && email.control.dirty) {
+                    <div class="text-danger">Błędnie wprowadzony adres email</div>
+                }
+            </div>
+            <div class="row">
+                <label for="age" class="control-label">Wiek:</label>
+                <div class="col-12">
+                    <input class="form-control"
+                           [(ngModel)]="contact.age"
+                           name="age"
+                           id="age"
+                           type="number" />
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex justify-content-end">
+            <button class="btn btn-primary" type="submit">
+                Zatwierdź
+            </button>
+            <button class="btn btn-secondary ms-2" type="button" (click)="clear()">
+                Wyczyść formularz
+            </button>
+            <button class="btn btn-link" type="button" (click)="close()">
+                Zamknij
+            </button>
+        </div>
+    </form>
+</div>
+<div class="modal fade show"
+     id="staticBackdrop"
+     data-bs-backdrop="static"
+     data-bs-keyboard="false"
+     [style.display]="isModalShown() ? 'block' : 'none'"
+     tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-bg-warning">
+                <h5 class="modal-title">Anulowanie wprowadzania danych</h5>
+                <button type="button"
+                        class="btn-close"
+                        (click)="cancelClose()"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-warning text-dark bg-opacity-25">
+                <p>Czy na pewno chcesz przerwać dodawanie nowego kontaktu?</p>
+            </div>
+            <div class="modal-footer bg-warning text-dark bg-opacity-25">
+                <button type="button"
+                        (click)="cancelClose()"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">Nie</button>
+                <button type="button"
+                        class="btn btn-primary"
+                        (click)="confirmClose()">Tak</button>
+            </div>
+        </div>
+    </div>
+</div>

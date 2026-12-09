@@ -1,0 +1,3 @@
+<img class="photo" [src]="photos[index()]" alt="Zdjęcie" />
+<button (click)="previous()" [disabled]="index() === 0">Poprzednie</button>
+<button (click)="next()" [disabled]="index() === photos.length - 1">Następne</button>

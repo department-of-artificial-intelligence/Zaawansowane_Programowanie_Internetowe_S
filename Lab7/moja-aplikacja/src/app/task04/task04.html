@@ -1,0 +1,16 @@
+<div class="row">
+  <div class="col-6">
+    <ul class="list-group">
+      @for (link of links; track link) {
+        <li class="list-group-item" [class.active]="link === selected()" (click)="selected.set(link)">
+          {{ link.name }}
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="col-6">
+    @if (selected(); as link) {
+      <app-link-details [link]="link" (closed)="selected.set(undefined)" />
+    }
+  </div>
+</div>

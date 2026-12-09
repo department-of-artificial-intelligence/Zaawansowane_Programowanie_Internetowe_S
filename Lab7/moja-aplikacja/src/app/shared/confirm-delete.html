@@ -1,0 +1,5 @@
+<div class="alert alert-warning">
+  <p>Czy na pewno chcesz usunąć link "{{ name() }}"?</p>
+  <button class="btn btn-danger me-2" (click)="confirmed.emit()">Tak</button>
+  <button class="btn btn-secondary" (click)="cancelled.emit()">Nie</button>
+</div>

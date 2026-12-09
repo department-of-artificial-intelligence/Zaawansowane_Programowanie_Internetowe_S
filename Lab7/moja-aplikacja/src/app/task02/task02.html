@@ -1,0 +1,4 @@
+<button class="btn btn-primary mb-2" (click)="isShown.set(true)">Pokaż drugi komponent</button>
+@if (isShown()) {
+  <app-hidable-message (closed)="isShown.set(false)" />
+}

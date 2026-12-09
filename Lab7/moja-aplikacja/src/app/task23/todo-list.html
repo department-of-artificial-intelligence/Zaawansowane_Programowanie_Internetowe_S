@@ -1,0 +1,10 @@
+<ul class="list-group">
+  @for (todo of todoService.todos(); track todo.id) {
+    <li class="list-group-item">
+      <label>
+        <input type="checkbox" class="form-check-input me-2" [checked]="todo.done" (change)="todoService.toggle(todo.id)" />
+        <span [class.text-decoration-line-through]="todo.done">{{ todo.title }}</span>
+      </label>
+    </li>
+  }
+</ul>

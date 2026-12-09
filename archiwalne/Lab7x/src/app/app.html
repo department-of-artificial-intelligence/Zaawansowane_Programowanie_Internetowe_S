@@ -1,0 +1,37 @@
+<div style="padding: 20px; font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto;">
+
+  <h1>Moje Laboratorium Angular – Wszystkie Zadania</h1>
+  <hr style="margin: 20px 0;">
+
+  <!-- ZADANIA 1, 2 i 3 -->
+  <section style="margin-bottom: 40px;">
+    <h2>Zadania 1, 2 i 3</h2>
+
+    @if (!czyWidoczny && !komunikatZwrotny) {
+    <button (click)="pokazDrugi()">Pokaż drugi komponent</button>
+    }
+
+    @if (komunikatZwrotny) {
+    <p><strong>{{ komunikatZwrotny }}</strong></p>
+    <button (click)="pokazDrugi()" style="margin-top: 10px;">Spróbuj ponownie</button>
+    }
+
+    @if (czyWidoczny) {
+    <app-drugi (wyborUzytkownika)="obsluzOdpowiedz($event)"
+               (zadanieUkrycia)="czyWidoczny = false" />
+    }
+  </section>
+
+  <hr style="margin: 20px 0;">
+
+  <section style="margin-bottom: 40px;">
+    <app-lista-stron />
+  </section>
+
+  <hr style="margin: 20px 0;">
+
+  <section style="margin-bottom: 40px;">
+    <app-galeria />
+  </section>
+
+</div>

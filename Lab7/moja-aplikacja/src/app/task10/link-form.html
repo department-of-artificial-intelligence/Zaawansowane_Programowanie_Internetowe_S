@@ -1,0 +1,31 @@
+<form class="card card-body mb-3" (ngSubmit)="save(form)" #form="ngForm">
+  <h5>{{ isEdited() ? 'Edycja linku' : 'Nowy link' }}</h5>
+  <div class="mb-2">
+    <label class="form-label">Nazwa strony:
+      <input class="form-control" name="name" [(ngModel)]="link.name" required #name="ngModel" />
+    </label>
+    @if (!name.control.valid && name.control.dirty) {
+      <div class="text-danger">Nazwa strony jest wymagana</div>
+    }
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Adres strony:
+      <input class="form-control" name="url" [(ngModel)]="link.url" required #url="ngModel" />
+    </label>
+    @if (!url.control.valid && url.control.dirty) {
+      <div class="text-danger">Adres strony jest wymagany</div>
+    }
+  </div>
+  <div class="mb-2">
+    <label class="form-label">Opis:
+      <textarea class="form-control" name="description" [(ngModel)]="link.description" required #description="ngModel"></textarea>
+    </label>
+    @if (!description.control.valid && description.control.dirty) {
+      <div class="text-danger">Opis jest wymagany</div>
+    }
+  </div>
+  <div class="d-flex justify-content-end">
+    <button class="btn btn-primary me-2" type="submit" [disabled]="!form.valid">Zapisz</button>
+    <button class="btn btn-link" type="button" (click)="cancel(form)">Anuluj</button>
+  </div>
+</form>

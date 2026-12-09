@@ -1,0 +1,5 @@
+<img class="photo" [src]="gallery.photos[gallery.selected()]" alt="Zdjęcie" />
+<div>
+  <button class="btn btn-secondary me-2" [disabled]="gallery.selected() === 0" (click)="gallery.previous()">Poprzednie</button>
+  <button class="btn btn-secondary" [disabled]="gallery.selected() === gallery.photos.length - 1" (click)="gallery.next()">Następne</button>
+</div>

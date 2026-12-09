@@ -1,0 +1,5 @@
+<div class="d-flex flex-wrap gap-2">
+  @for (photo of gallery.photos; track photo; let i = $index) {
+    <img class="thumbnail" [class.selected]="i === gallery.selected()" [src]="photo" (click)="gallery.select(i)" alt="Miniatura" />
+  }
+</div>

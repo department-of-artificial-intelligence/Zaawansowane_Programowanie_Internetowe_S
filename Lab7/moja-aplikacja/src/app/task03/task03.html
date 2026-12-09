@@ -1,0 +1,5 @@
+<button class="btn btn-primary mb-2" (click)="show()">Pokaż pytanie</button>
+@if (isShown()) {
+  <app-question (answered)="answered($event)" />
+}
+<p>{{ answer() }}</p>

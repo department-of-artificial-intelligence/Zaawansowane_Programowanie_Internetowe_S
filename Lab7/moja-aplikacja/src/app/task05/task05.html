@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-6">
+    <ul class="list-group">
+      @for (link of links(); track link) {
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+            [class.active]="link === selected()"
+            (click)="select(link)">
+          {{ link.name }}
+          <button class="btn btn-sm btn-danger" (click)="$event.stopPropagation(); askDelete(link)">Usuń</button>
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="col-6">
+    @if (toDelete(); as link) {
+      <app-confirm-delete [name]="link.name" (confirmed)="remove(link)" (cancelled)="toDelete.set(undefined)" />
+    } @else if (selected(); as link) {
+      <app-link-details [link]="link" (closed)="selected.set(undefined)" />
+    }
+  </div>
+</div>

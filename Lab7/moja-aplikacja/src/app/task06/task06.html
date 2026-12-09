@@ -1,0 +1,12 @@
+<div class="row">
+  <div class="col-6 d-flex flex-wrap gap-2 align-content-start">
+    @for (photo of photos; track photo; let i = $index) {
+      <img class="thumbnail" [class.selected]="i === selected()" [src]="photo" (click)="selected.set(i)" alt="Miniatura" />
+    }
+  </div>
+  <div class="col-6">
+    @if (selected() >= 0) {
+      <app-photo-view [src]="photos[selected()]" />
+    }
+  </div>
+</div>

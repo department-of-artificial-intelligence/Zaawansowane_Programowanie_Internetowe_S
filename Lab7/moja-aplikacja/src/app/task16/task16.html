@@ -1,0 +1,12 @@
+<ul class="list-group mb-3">
+  @for (link of linksService.links(); track link) {
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <a [href]="link.url" target="_blank">{{ link.name }}</a>
+        <div class="text-muted">{{ link.description }}</div>
+      </div>
+      <button class="btn btn-sm btn-light" (click)="linksService.startEdit(link)">Edytuj</button>
+    </li>
+  }
+</ul>
+<app-service-link-form />

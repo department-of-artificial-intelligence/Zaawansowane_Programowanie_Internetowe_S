@@ -1,0 +1,7 @@
+<ul>
+  @for (link of links(); track link.url) {
+    <li [class.selected]="selected().includes(link)" (click)="select(link)">
+      <a [href]="link.url" (click)="$event.preventDefault()">{{ link.name }}</a>
+    </li>
+  }
+</ul>

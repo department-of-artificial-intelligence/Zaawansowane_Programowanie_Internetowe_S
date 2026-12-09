@@ -1,0 +1,124 @@
+<div class="row">
+    <div class="col">
+        <div class="card m-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="card-title mb-0">Lista kontaktów</span>
+                <span>
+                    <button class="btn btn-primary me-2"
+                            [disabled]="isFormShown()"
+                            (click)="showForm()">Dodaj</button>
+                    <button class="btn btn-light"
+                            (click)="showList()">{{title()}}</button>
+                </span>
+            </div>
+            <div class="card-body">
+                <app-search></app-search>
+
+                @if(isListShown())
+                {
+                    @if(isLoaded())
+                    {
+                        <ul class="list-group">
+                        @for(contact of contactService.contacts();
+                             track contact.id;
+                             let idx = $index)
+                        {
+                            <li class="list-group-item d-flex justify-content-between"
+                                [class.active]="contact === selectedContact()"
+                                (click)="changeContact(contact)">
+                                <div>
+                                    <div>
+                                        {{idx+1}}. {{contact.firstName}} {{contact.lastName}}
+                                    </div>
+                                    <ul>
+                                        @for(email of contact.emails; track email)
+                                        {
+                                            <li>
+                                                <a href="mailto:{{email.value}}"
+                                                   [class.text-white]="contact === selectedContact()">
+                                                    {{email.value}}
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                    <div (click)="$event.stopPropagation()">
+                                        <app-star-rating [value]="contactService.ratingOf(contact.id)"
+                                                         (valueChange)="contactService.rate(contact.id, $event)">
+                                        </app-star-rating>
+                                        <button class="btn btn-sm btn-light ms-2"
+                                                (click)="contactService.rate(contact.id, 0)">Wyzeruj ocenę</button>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <img class="icon"
+                                         [src]="contact.sex === 'Male' ?
+                                                'images/man.png' :
+                                                'images/woman.png'" />
+                                    <div class="mt-2" (click)="$event.stopPropagation()">
+                                        <button class="btn btn-sm btn-light me-1"
+                                                [disabled]="isFormShown()"
+                                                (click)="edit(contact)">Edytuj</button>
+                                        <button class="btn btn-sm btn-danger"
+                                                (click)="askDelete(contact)">Usuń</button>
+                                    </div>
+                                </div>
+                            </li>
+                        }
+                        @empty
+                        {
+                            <li class="alert alert-warning" style="list-style:none;">
+                                Lista kontaktów jest pusta
+                            </li>
+                        }
+                        </ul>
+                    }
+                    @else
+                    {
+                        <div class="alert alert-info">Ładowanie...</div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        @if(selectedContact(); as contact)
+        {
+            <app-contact-details
+                [contact]="contact"
+                (closed)="contactClosed()">
+            </app-contact-details>
+        }
+        @if(isFormShown())
+        {
+            <app-create-contact
+                [editedContact]="editedContact()"
+                (closed)="formClosed()" />
+        }
+    </div>
+</div>
+<div class="modal fade show"
+     [style.display]="contactToDelete() ? 'block' : 'none'"
+     tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-bg-warning">
+                <h5 class="modal-title">Usuwanie kontaktu</h5>
+                <button type="button"
+                        class="btn-close"
+                        (click)="cancelDelete()"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-warning text-dark bg-opacity-25">
+                <p>Czy na pewno chcesz usunąć kontakt {{contactToDelete()?.firstName}} {{contactToDelete()?.lastName}}?</p>
+            </div>
+            <div class="modal-footer bg-warning text-dark bg-opacity-25">
+                <button type="button"
+                        class="btn btn-secondary"
+                        (click)="cancelDelete()">Nie</button>
+                <button type="button"
+                        class="btn btn-primary"
+                        (click)="confirmDelete()">Tak</button>
+            </div>
+        </div>
+    </div>
+</div>
