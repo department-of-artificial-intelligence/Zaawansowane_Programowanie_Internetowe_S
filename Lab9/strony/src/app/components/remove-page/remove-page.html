@@ -1,0 +1,7 @@
+@if (page(); as p) {
+  <div class="alert alert-danger">
+    <p>Czy na pewno chcesz usunąć stronę <b>{{ p.title }}</b>?</p>
+    <button class="btn btn-danger me-2" (click)="confirm()">Tak, usuń</button>
+    <button class="btn btn-secondary" (click)="cancel()">Anuluj</button>
+  </div>
+}

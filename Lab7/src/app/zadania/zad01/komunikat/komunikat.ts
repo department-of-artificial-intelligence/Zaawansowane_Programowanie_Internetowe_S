@@ -5,4 +5,4 @@ import { Component } from '@angular/core';
   imports: [],
   template: `<div class="alert alert-success">Witaj! To jest drugi komponent.</div>`,
 })
-export class Komunikat {}
+export class Komunikat { }

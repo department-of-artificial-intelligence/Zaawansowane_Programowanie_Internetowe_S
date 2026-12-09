@@ -1,0 +1,38 @@
+<div class="card">
+  <div class="card-header">Nowa strona</div>
+  <form #form="ngForm" (ngSubmit)="submit(form)">
+    <div class="card-body">
+      <div class="mb-2">
+        <label class="form-label">Tytuł</label>
+        <input class="form-control" name="title" [(ngModel)]="page.title" required />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Adres URL</label>
+        <input class="form-control" name="url" [(ngModel)]="page.url" required />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Opis</label>
+        <textarea class="form-control" name="description" [(ngModel)]="page.description"></textarea>
+      </div>
+    </div>
+    <div class="card-footer text-end">
+      <button type="button" class="btn btn-secondary me-2" (click)="close()">Zamknij</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Zapisz</button>
+    </div>
+  </form>
+</div>
+
+@if (isModalShown()) {
+  <div class="modal d-block" style="background: rgba(0,0,0,.5)">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Uwaga</h5></div>
+        <div class="modal-body">Masz niezapisane zmiany. Czy na pewno chcesz wyjść?</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cancelClose()">Zostań</button>
+          <button class="btn btn-danger" (click)="confirmClose()">Wyjdź</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

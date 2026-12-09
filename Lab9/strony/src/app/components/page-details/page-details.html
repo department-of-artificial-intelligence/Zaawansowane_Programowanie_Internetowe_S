@@ -1,0 +1,15 @@
+@if (page(); as p) {
+  <div class="card">
+    <div class="card-header">Szczegóły strony</div>
+    <div class="card-body">
+      <h4>{{ p.title }}</h4>
+      <p><a [href]="p.url" target="_blank">{{ p.url }}</a></p>
+      <p>{{ p.description }}</p>
+    </div>
+    <div class="card-footer text-end">
+      <a class="btn btn-secondary" routerLink="/pages">Zamknij</a>
+    </div>
+  </div>
+} @else {
+  <div class="alert alert-warning">Nie ma takiej strony.</div>
+}
