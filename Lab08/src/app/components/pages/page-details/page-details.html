@@ -1,0 +1,27 @@
+@if (page(); as current) {
+<div class="details-card">
+  <h3>{{ current.name }}</h3>
+  <p class="details-url">
+    <strong>Adres:</strong>
+    <a [href]="current.url" target="_blank" rel="noopener noreferrer">
+      {{ current.url }}
+    </a>
+  </p>
+  <p class="details-description">{{ current.description }}</p>
+
+  <div class="details-actions">
+    <a class="btn-edit" [routerLink]="['/pages', current.id, 'edit']">
+      Edytuj
+    </a>
+    <a class="btn-remove" [routerLink]="['/pages', current.id, 'remove']">
+      Usuń
+    </a>
+    <button type="button" class="btn-close" (click)="close()">Zamknij</button>
+  </div>
+</div>
+} @else {
+<div class="details-card">
+  <p class="not-found">Nie znaleziono strony o podanym identyfikatorze.</p>
+  <button type="button" class="btn-close" (click)="close()">Powrót do listy</button>
+</div>
+}

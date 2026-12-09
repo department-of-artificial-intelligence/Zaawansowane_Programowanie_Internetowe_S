@@ -1,0 +1,80 @@
+.details-card {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+  .details-card h3 {
+    margin: 0 0 10px 0;
+    color: #0f172a;
+  }
+
+.details-url {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+}
+
+  .details-url a {
+    color: #2563eb;
+    text-decoration: none;
+    margin-left: 6px;
+  }
+
+    .details-url a:hover {
+      text-decoration: underline;
+    }
+
+.details-description {
+  margin: 0 0 16px 0;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.not-found {
+  margin: 0 0 14px 0;
+  color: #64748b;
+}
+
+.details-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-remove,
+.btn-close {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+}
+
+  .btn-edit:hover {
+    background-color: #d97706;
+  }
+
+.btn-remove {
+  background-color: #dc2626;
+}
+
+  .btn-remove:hover {
+    background-color: #b91c1c;
+  }
+
+.btn-close {
+  background-color: #2563eb;
+}
+
+  .btn-close:hover {
+    background-color: #1d4ed8;
+  }

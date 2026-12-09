@@ -1,0 +1,41 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>Zajęcia 8 — Routing w Angular</h1>
+    <nav class="nav-buttons" aria-label="Nawigacja główna">
+      <button type="button"
+              class="nav-btn"
+              [routerLink]="['/pages']"
+              routerLinkActive="active">
+        Lista stron
+      </button>
+      <button type="button"
+              class="nav-btn"
+              [routerLink]="['/pages', 'add']"
+              routerLinkActive="active">
+        Dodaj stronę
+      </button>
+      <button type="button"
+              class="nav-btn"
+              [routerLink]="['/home']"
+              routerLinkActive="active">
+        Home
+      </button>
+      <button type="button"
+              class="nav-btn"
+              [routerLink]="['/about']"
+              routerLinkActive="active">
+        About
+      </button>
+      <button type="button"
+              class="nav-btn"
+              [routerLink]="['/contact']"
+              routerLinkActive="active">
+        Contact
+      </button>
+    </nav>
+  </header>
+
+  <main class="content-area">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,68 @@
+@if (page(); as current) {
+<section class="form-card">
+  <h3>Edytuj stronę</h3>
+
+  <form #form="ngForm" (ngSubmit)="saveChanges(form, current.id)">
+    <div class="form-group">
+      <label for="edit-page-name">Nazwa strony:</label>
+      <input id="edit-page-name"
+             name="name"
+             type="text"
+             [(ngModel)]="formModel.name"
+             required
+             pattern=".*\S.*"
+             #name="ngModel"
+             [class.invalid]="!name.control.valid && name.control.dirty" />
+      @if (!name.control.valid && name.control.dirty) {
+      <span class="error-message">Nazwa strony jest wymagana.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="edit-page-url">Adres URL:</label>
+      <input id="edit-page-url"
+             name="url"
+             type="text"
+             [(ngModel)]="formModel.url"
+             required
+             pattern=".*\S.*"
+             #url="ngModel"
+             [class.invalid]="!url.control.valid && url.control.dirty" />
+      @if (!url.control.valid && url.control.dirty) {
+      <span class="error-message">Adres URL jest wymagany.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="edit-page-description">Opis strony:</label>
+      <textarea id="edit-page-description"
+                name="description"
+                rows="3"
+                [(ngModel)]="formModel.description"
+                required
+                pattern=".*\S.*"
+                #description="ngModel"
+                [class.invalid]="!description.control.valid && description.control.dirty"></textarea>
+      @if (!description.control.valid && description.control.dirty) {
+      <span class="error-message">Opis strony jest wymagany.</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-save" [disabled]="!form.valid">
+        Zapisz zmiany
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancel()">
+        Anuluj
+      </button>
+    </div>
+  </form>
+</section>
+} @else {
+<section class="form-card">
+  <p class="not-found">Nie znaleziono strony do edycji.</p>
+  <button type="button" class="btn-cancel" (click)="cancel()">
+    Powrót do listy
+  </button>
+</section>
+}

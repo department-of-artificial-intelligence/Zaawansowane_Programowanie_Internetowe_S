@@ -1,0 +1,25 @@
+@if (page(); as current) {
+<div class="remove-card">
+  <h3>Potwierdzenie usunięcia</h3>
+  <p>
+    Czy na pewno chcesz usunąć stronę <strong>{{ current.name }}</strong> z listy?
+  </p>
+  <div class="remove-actions">
+    <button type="button"
+            class="btn-confirm"
+            (click)="confirmRemove(current.id)">
+      Tak, usuń
+    </button>
+    <button type="button" class="btn-cancel" (click)="cancel()">
+      Anuluj
+    </button>
+  </div>
+</div>
+} @else {
+<div class="remove-card">
+  <p>Wybrana strona nie istnieje lub została już usunięta.</p>
+  <button type="button" class="btn-cancel" (click)="cancel()">
+    Powrót do listy
+  </button>
+</div>
+}

@@ -1,0 +1,62 @@
+<section class="form-card">
+  <h2>Dodaj nową stronę</h2>
+
+  <form #form="ngForm" (ngSubmit)="savePage(form)">
+    <div class="form-group">
+      <label for="page-name">Nazwa strony:</label>
+      <input id="page-name"
+             name="name"
+             type="text"
+             [(ngModel)]="formModel.name"
+             required
+             pattern=".*\S.*"
+             #name="ngModel"
+             [class.invalid]="!name.control.valid && name.control.dirty"
+             placeholder="np. Angular Blog" />
+      @if (!name.control.valid && name.control.dirty) {
+      <span class="error-message">Nazwa strony jest wymagana.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="page-url">Adres URL:</label>
+      <input id="page-url"
+             name="url"
+             type="text"
+             [(ngModel)]="formModel.url"
+             required
+             pattern=".*\S.*"
+             #url="ngModel"
+             [class.invalid]="!url.control.valid && url.control.dirty"
+             placeholder="np. https://blog.angular.dev" />
+      @if (!url.control.valid && url.control.dirty) {
+      <span class="error-message">Adres URL jest wymagany.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="page-description">Opis strony:</label>
+      <textarea id="page-description"
+                name="description"
+                rows="3"
+                [(ngModel)]="formModel.description"
+                required
+                pattern=".*\S.*"
+                #description="ngModel"
+                [class.invalid]="!description.control.valid && description.control.dirty"
+                placeholder="Krótki opis zawartości strony..."></textarea>
+      @if (!description.control.valid && description.control.dirty) {
+      <span class="error-message">Opis strony jest wymagany.</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-save" [disabled]="!form.valid">
+        Zapisz
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancel()">
+        Anuluj
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,43 @@
+.app-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.app-header {
+  margin-bottom: 20px;
+}
+
+  .app-header h1 {
+    margin: 0 0 14px 0;
+    font-size: 22px;
+    color: #0f172a;
+  }
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  padding: 9px 18px;
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+  .nav-btn:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  .nav-btn.active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }

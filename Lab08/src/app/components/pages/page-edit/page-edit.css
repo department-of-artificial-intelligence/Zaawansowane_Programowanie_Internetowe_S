@@ -1,0 +1,93 @@
+.form-card {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+  .form-card h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    color: #0f172a;
+  }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+  .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+.error-message {
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.not-found {
+  margin: 0 0 14px 0;
+  color: #64748b;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-save,
+.btn-cancel {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-save {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+  .btn-save:hover:not(:disabled) {
+    background-color: #1d4ed8;
+  }
+
+  .btn-save:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+.btn-cancel {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+  .btn-cancel:hover {
+    background-color: #cbd5e1;
+  }

@@ -1,0 +1,47 @@
+<div class="pages-layout">
+  <section class="list-card">
+    <div class="card-header">
+      <h2>Lista ulubionych stron</h2>
+      <button type="button" class="btn-add" [routerLink]="['/pages', 'add']">
+        Dodaj stronę
+      </button>
+    </div>
+
+    <ul class="page-list">
+      @for (page of pagesService.pages(); track page.id) {
+      <li class="page-row"
+          [routerLink]="['/pages', page.id, 'details']"
+          routerLinkActive="selected">
+        <span class="page-name">{{ page.name }}</span>
+
+        <div class="row-actions">
+          <a class="btn-details"
+             [routerLink]="['/pages', page.id, 'details']"
+             routerLinkActive="active-btn"
+             (click)="$event.stopPropagation()">
+            Szczegóły
+          </a>
+          <a class="btn-edit"
+             [routerLink]="['/pages', page.id, 'edit']"
+             routerLinkActive="active-btn"
+             (click)="$event.stopPropagation()">
+            Edytuj
+          </a>
+          <a class="btn-remove"
+             [routerLink]="['/pages', page.id, 'remove']"
+             routerLinkActive="active-btn"
+             (click)="$event.stopPropagation()">
+            Usuń
+          </a>
+        </div>
+      </li>
+      } @empty {
+      <li class="empty-list">Brak zapisanych stron na liście.</li>
+      }
+    </ul>
+  </section>
+
+  <section class="outlet-panel">
+    <router-outlet />
+  </section>
+</div>
