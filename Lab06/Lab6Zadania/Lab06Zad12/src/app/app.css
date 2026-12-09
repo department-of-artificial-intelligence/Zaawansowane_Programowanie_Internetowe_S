@@ -1,0 +1,13 @@
+.gwiazdki {
+  font-size: 45px;
+  cursor: pointer;
+}
+
+.gwiazdki span {
+  color: gray;
+  margin-right: 5px;
+}
+
+.gwiazdki span.aktywna {
+  color: gold;
+}

@@ -1,0 +1,38 @@
+
+<h2>Oceń naszą stronę</h2>
+
+<div class="gwiazdki">
+
+  <span
+    [class.aktywna]="ocena() >= 1"
+    (click)="rate(1)">
+    ★
+  </span>
+
+  <span
+    [class.aktywna]="ocena() >= 2"
+    (click)="rate(2)">
+    ★
+  </span>
+
+  <span
+    [class.aktywna]="ocena() >= 3"
+    (click)="rate(3)">
+    ★
+  </span>
+
+  <span
+    [class.aktywna]="ocena() >= 4"
+    (click)="rate(4)">
+    ★
+  </span>
+
+  <span
+    [class.aktywna]="ocena() >= 5"
+    (click)="rate(5)">
+    ★
+  </span>
+
+</div>
+
+<p>Aktualna ocena: {{ ocena() }} / 5</p>

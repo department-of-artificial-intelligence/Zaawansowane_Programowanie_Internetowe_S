@@ -1,0 +1,19 @@
+
+<p [ngClass]="{
+  'duzy-tekst': duzyTekst,
+  'zielony-przekreslony': zielonyPrzekreslony
+}">
+  {{ imieNazwisko }}
+</p>
+
+<button (click)="pokazDane()">
+  Pokaż imię i nazwisko
+</button>
+
+<button (click)="zmienRozmiar()">
+  Włącz/Wyłącz rozmiar 20px
+</button>
+
+<button (click)="zmienKolor()">
+  Włącz/Wyłącz zielony i przekreśl
+</button>

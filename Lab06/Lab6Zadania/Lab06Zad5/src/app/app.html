@@ -1,0 +1,17 @@
+
+<h2>Moje ulubione linki</h2>
+
+<ul>
+  @for (link of ulubioneLinki; track link.adres) {
+    <li>
+      <a
+        [href]="link.adres"
+        target="_blank"
+        [ngClass]="{'zaznaczony': wybranyLink === link.adres}"
+        (click)="zaznaczLink(link.adres); $event.preventDefault()"
+      >
+        {{ link.nazwa }}
+      </a>
+    </li>
+  }
+</ul>

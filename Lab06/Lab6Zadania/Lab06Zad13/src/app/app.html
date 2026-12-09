@@ -1,0 +1,18 @@
+
+<h2>Przelicznik temperatury</h2>
+
+<label for="celsius">
+  Temperatura w stopniach Celsjusza:
+</label>
+
+<input
+  id="celsius"
+  type="text"
+  placeholder="Wpisz temperaturę..."
+  [value]="celsius()"
+  (input)="celsius.set($any($event.target).value)"
+>
+
+<p>
+  Temperatura w Fahrenheitach: {{ fahrenheit() }}
+</p>

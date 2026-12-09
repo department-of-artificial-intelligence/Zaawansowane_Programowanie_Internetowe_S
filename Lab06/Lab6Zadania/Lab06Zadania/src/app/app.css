@@ -1,0 +1,9 @@
+
+.duzy-tekst {
+  font-size: 20px;
+}
+
+.zielony-przekreslony {
+  color: green;
+  text-decoration: line-through;
+}

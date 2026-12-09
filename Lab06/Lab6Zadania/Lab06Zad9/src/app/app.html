@@ -1,0 +1,33 @@
+<h2>Galeria zdjęć - przyciski nieaktywne</h2>
+
+<h3>{{ zdjecia[aktualneZdjecie].nazwa }}</h3>
+
+<img [src]="zdjecia[aktualneZdjecie].adres" [alt]="zdjecia[aktualneZdjecie].nazwa">
+
+<button (click)="poprzednie()" [disabled]="aktualneZdjecie === 0">
+  Poprzednie
+</button>
+
+<button (click)="nastepne()" [disabled]="aktualneZdjecie === zdjecia.length - 1">
+  Następne
+</button>
+
+<p>{{ komunikat }}</p>
+
+
+
+<h2>Galeria zdjęć - znikające przyciski</h2>
+
+@if (aktualneZdjecie > 0) {
+  <button (click)="poprzednie()">
+    Poprzednie
+  </button>
+}
+
+@if (aktualneZdjecie < zdjecia.length - 1) {
+  <button (click)="nastepne()">
+    Następne
+  </button>
+}
+
+<p>{{ komunikat }}</p>
