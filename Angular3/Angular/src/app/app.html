@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <nav class="d-flex gap-2">
+    <button class="btn btn-outline-primary" [routerLink]="['/home']" routerLinkActive="active">
+      Home
+    </button>
+    <button class="btn btn-outline-primary" [routerLink]="['/about']" routerLinkActive="active">
+      About
+    </button>
+    <button class="btn btn-outline-primary" [routerLink]="['/contact']" routerLinkActive="active">
+      Contact
+    </button>
+  </nav>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>
