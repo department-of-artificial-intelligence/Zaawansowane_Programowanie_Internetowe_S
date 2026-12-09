@@ -1,0 +1,18 @@
+
+<h2>Pierwszy komponent</h2>
+
+@if (!pokazDrugi()) {
+
+  <button (click)="pokazPytanie()">
+    Pokaż pytanie
+  </button>
+
+  <p>{{ komunikat() }}</p>
+
+} @else {
+
+  <app-drugi
+    (odpowiedz)="odbierzOdpowiedz($event)"
+  />
+
+}

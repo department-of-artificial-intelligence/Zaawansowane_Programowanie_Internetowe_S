@@ -1,0 +1,35 @@
+
+<h1>Galeria zdjęć</h1>
+
+<div class="galeria">
+
+  <div class="miniatury">
+
+    <h2>Wybierz zdjęcie</h2>
+
+    @for (zdjecie of zdjecia; track zdjecie; let i = $index) {
+
+      <img
+        [src]="zdjecie"
+        [class.wybrane]="aktualneZdjecie === i"
+        (click)="wybierzZdjecie(i)"
+        alt="Miniatura zdjęcia"
+      >
+
+    }
+
+  </div>
+
+  <div class="duze-zdjecie">
+
+    <app-zdjecie
+      [adres]="zdjecia[aktualneZdjecie]"
+      [numer]="aktualneZdjecie"
+      [liczbaZdjec]="zdjecia.length"
+      (nastepne)="nastepne()"
+      (poprzednie)="poprzednie()"
+    />
+
+  </div>
+
+</div>

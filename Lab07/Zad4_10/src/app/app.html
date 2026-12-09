@@ -1,0 +1,130 @@
+
+<h1>Moje ulubione strony internetowe</h1>
+
+@if (widok === 'lista') {
+
+  <h2>Lista stron</h2>
+
+  <ul>
+    @for (strona of strony; track strona) {
+      <li>
+        <button
+          class="nazwa-strony"
+          (click)="pokazSzczegoly(strona)"
+        >
+          {{ strona.nazwa }}
+        </button>
+
+        <button
+          class="edytuj"
+          (click)="rozpocznijEdycje(strona)"
+        >
+          Edytuj
+        </button>
+
+        <button
+          class="usun"
+          (click)="rozpocznijUsuwanie(strona)"
+        >
+          Usuń
+        </button>
+      </li>
+    } @empty {
+      <p>Lista stron jest pusta.</p>
+    }
+  </ul>
+
+  <hr>
+
+  <button
+    (click)="rozpocznijDodawanie()"
+    [hidden]="formularzWidoczny"
+  >
+    Dodaj nową stronę
+  </button>
+
+  @if (formularzWidoczny) {
+
+    <h2>
+      {{ edytowanaStrona ? 'Edytuj stronę' : 'Dodaj nową stronę' }}
+    </h2>
+
+    <div class="formularz">
+
+      <label>Nazwa strony:</label>
+
+      <input
+        type="text"
+        placeholder="Wpisz nazwę strony"
+        [value]="nazwa"
+        (input)="nazwa = $any($event.target).value"
+      >
+
+      @if (!nazwa.trim()) {
+        <p class="blad">Pole nazwa jest wymagane!</p>
+      }
+
+      <label>Adres strony:</label>
+
+      <input
+        type="text"
+        placeholder="Wpisz adres strony"
+        [value]="adres"
+        (input)="adres = $any($event.target).value"
+      >
+
+      @if (!adres.trim()) {
+        <p class="blad">Pole adres jest wymagane!</p>
+      }
+
+      <label>Opis strony:</label>
+
+      <textarea
+        placeholder="Wpisz opis strony"
+        [value]="opis"
+        (input)="opis = $any($event.target).value"
+      ></textarea>
+
+      @if (!opis.trim()) {
+        <p class="blad">Pole opis jest wymagane!</p>
+      }
+
+      <button
+        (click)="zapiszStrone()"
+        [disabled]="!nazwa.trim() || !adres.trim() || !opis.trim()"
+      >
+        Zapisz
+      </button>
+
+      <button
+        (click)="anulujFormularz()"
+      >
+        Anuluj
+      </button>
+
+    </div>
+
+  }
+
+}
+
+@if (widok === 'szczegoly' && wybranaStrona) {
+
+  <app-szczegoly
+    [strona]="wybranaStrona"
+    (powrot)="powrotDoListy()"
+    (usun)="rozpocznijUsuwanie(wybranaStrona)"
+    (edytuj)="rozpocznijEdycje(wybranaStrona)"
+  />
+
+}
+
+@if (widok === 'potwierdzenie' && stronaDoUsuniecia) {
+
+  <app-potwierdzenie
+    [nazwa]="stronaDoUsuniecia.nazwa"
+    (potwierdz)="usunStrone()"
+    (anuluj)="anulujUsuwanie()"
+  />
+
+}

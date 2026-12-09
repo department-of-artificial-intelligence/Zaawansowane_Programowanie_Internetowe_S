@@ -1,0 +1,28 @@
+
+<h2>Szczegóły strony</h2>
+
+<h3>{{ strona.nazwa }}</h3>
+
+<p>
+  <strong>Adres:</strong>
+  <a [href]="strona.adres" target="_blank">
+    {{ strona.adres }}
+  </a>
+</p>
+
+<p>
+  <strong>Opis:</strong>
+  {{ strona.opis }}
+</p>
+
+<button (click)="powrot.emit()">
+  Powrót do listy
+</button>
+
+<button (click)="edytuj.emit()">
+  Edytuj
+</button>
+
+<button (click)="usun.emit()">
+  Usuń
+</button>

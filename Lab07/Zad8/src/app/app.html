@@ -1,0 +1,11 @@
+
+<h2>Wprowadzanie tekstu</h2>
+
+<input
+  type="text"
+  placeholder="Wpisz coś..."
+  [value]="tekst()"
+  (input)="tekst.set($any($event.target).value)"
+>
+
+<p>{{ tekst() }}</p>

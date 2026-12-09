@@ -1,0 +1,66 @@
+
+h1 {
+  color: darkblue;
+}
+
+li {
+  margin: 15px 0;
+}
+
+button {
+  padding: 8px 15px;
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nazwa-strony {
+  background-color: lightblue;
+}
+
+.edytuj {
+  background-color: lightyellow;
+}
+
+.usun {
+  background-color: lightcoral;
+}
+
+.formularz {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.formularz input,
+.formularz textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+.formularz textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+.formularz label {
+  font-weight: bold;
+}
+
+.blad {
+  color: red;
+  font-size: 14px;
+  margin: 0;
+}

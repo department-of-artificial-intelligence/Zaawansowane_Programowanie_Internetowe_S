@@ -1,0 +1,16 @@
+
+@if (!pokazDrugi()) {
+
+  <h2>Pierwszy komponent</h2>
+
+  <p>Kliknij przycisk, aby wyświetlić drugi komponent.</p>
+
+  <button (click)="pokazDrugi.set(true)">
+    Pokaż drugi komponent
+  </button>
+
+} @else {
+
+  <app-drugi (ukryj)="pokazDrugi.set(false)" />
+
+}

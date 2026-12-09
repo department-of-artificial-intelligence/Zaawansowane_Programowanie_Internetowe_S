@@ -1,0 +1,51 @@
+
+h1 {
+  text-align: center;
+  color: darkblue;
+}
+
+.galeria {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+}
+
+.miniatury {
+  width: 50%;
+  padding: 15px;
+  background-color: #eeeeee;
+  text-align: center;
+}
+
+.miniatury img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  margin: 8px;
+  padding: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.miniatury img.wybrane {
+  background-color: lightgreen;
+  border: 2px solid green;
+}
+
+.duze-zdjecie {
+  width: 50%;
+  padding: 15px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .galeria {
+    flex-direction: column;
+  }
+
+  .miniatury,
+  .duze-zdjecie {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

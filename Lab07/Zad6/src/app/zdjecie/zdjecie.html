@@ -1,0 +1,27 @@
+
+<h2>Podgląd zdjęcia</h2>
+
+<img
+  [src]="adres"
+  alt="Wybrane zdjęcie"
+>
+
+<p>Zdjęcie {{ numer + 1 }} z {{ liczbaZdjec }}</p>
+
+<div class="przyciski">
+
+  <button
+    (click)="poprzednie.emit()"
+    [disabled]="numer === 0"
+  >
+    Poprzednie
+  </button>
+
+  <button
+    (click)="nastepne.emit()"
+    [disabled]="numer === liczbaZdjec - 1"
+  >
+    Następne
+  </button>
+
+</div>

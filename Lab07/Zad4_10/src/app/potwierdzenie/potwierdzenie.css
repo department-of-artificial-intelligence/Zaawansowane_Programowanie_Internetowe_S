@@ -1,0 +1,22 @@
+
+h2 {
+  color: darkred;
+}
+
+p {
+  font-size: 18px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+button:first-of-type {
+  background-color: lightcoral;
+}
+
+button:last-of-type {
+  background-color: lightgreen;
+}
