@@ -1,0 +1,33 @@
+<div class="dialog-backdrop" (click)="cancel()">
+  <div class="dialog-box"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="delete-contact-title"
+       (click)="$event.stopPropagation()">
+    @if (contact(); as current) {
+    <h3 id="delete-contact-title">Potwierdzenie usunięcia kontaktu</h3>
+    <p>
+      Czy na pewno chcesz usunąć kontakt
+      <strong>{{ current.firstName }} {{ current.lastName }}</strong>?
+    </p>
+    <div class="dialog-actions">
+      <button type="button"
+              class="btn-confirm"
+              (click)="confirmDelete(current.id)">
+        Tak, usuń
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancel()">
+        Anuluj
+      </button>
+    </div>
+    } @else {
+    <h3 id="delete-contact-title">Kontakt nie istnieje</h3>
+    <p>Wybrany kontakt nie został znaleziony lub został już usunięty.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-cancel" (click)="cancel()">
+        Powrót do listy
+      </button>
+    </div>
+    }
+  </div>
+</div>

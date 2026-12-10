@@ -1,0 +1,152 @@
+.contacts-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.list-card {
+  flex: 1.3;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #0f172a;
+  }
+
+.btn-add {
+  padding: 8px 14px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+  .btn-add:hover {
+    background-color: #1d4ed8;
+  }
+
+.contacts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+  .contact-item:hover {
+    border-color: #64748b;
+  }
+
+  .contact-item.selected {
+    background-color: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+.contact-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.contact-phone {
+  font-size: 13px;
+  color: #475569;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+}
+
+  .btn-edit:hover {
+    background-color: #d97706;
+  }
+
+.btn-delete {
+  background-color: #dc2626;
+}
+
+  .btn-delete:hover {
+    background-color: #b91c1c;
+  }
+
+.active-action {
+  outline: 2px solid #0f172a;
+}
+
+.empty-list {
+  padding: 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  color: #64748b;
+}
+
+.outlet-panel {
+  flex: 1.15;
+}
+
+.btn-details,
+.btn-edit,
+.btn-delete {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.btn-details {
+  background-color: #0284c7;
+}
+
+  .btn-details:hover {
+    background-color: #0369a1;
+  }

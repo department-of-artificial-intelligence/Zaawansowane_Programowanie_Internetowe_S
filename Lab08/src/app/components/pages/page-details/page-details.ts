@@ -1,6 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, computed, inject, input } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { Pages } from '../../../services/pages';
 
 @Component({
@@ -10,16 +9,16 @@ import { Pages } from '../../../services/pages';
   styleUrl: './page-details.css',
 })
 export class PageDetails {
-  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly pagesService = inject(Pages);
 
-  private readonly paramMap = toSignal(this.route.paramMap);
+  id = input.required<string>();
 
   protected readonly page = computed(() => {
-    const rawId = this.paramMap()?.get('id');
-    const id = Number(rawId);
-    return Number.isNaN(id) ? undefined : this.pagesService.findById(id);
+    const numericId = Number(this.id());
+    return Number.isNaN(numericId)
+      ? undefined
+      : this.pagesService.findById(numericId);
   });
 
   protected close(): void {

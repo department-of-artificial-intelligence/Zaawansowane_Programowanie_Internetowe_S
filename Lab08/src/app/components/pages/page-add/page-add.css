@@ -57,7 +57,8 @@
 }
 
 .btn-save,
-.btn-cancel {
+.btn-cancel,
+.btn-confirm {
   padding: 8px 16px;
   border: none;
   border-radius: 6px;
@@ -87,3 +88,51 @@
   .btn-cancel:hover {
     background-color: #cbd5e1;
   }
+
+.btn-confirm {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+  .btn-confirm:hover {
+    background-color: #b91c1c;
+  }
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.dialog-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px 24px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+}
+
+  .dialog-box h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #0f172a;
+  }
+
+  .dialog-box p {
+    margin: 0 0 18px 0;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

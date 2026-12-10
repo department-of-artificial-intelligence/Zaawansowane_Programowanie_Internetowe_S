@@ -1,0 +1,100 @@
+.details-card {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+  .details-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #64748b;
+  }
+
+.sex-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-fullname {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.details-card p {
+  margin: 0 0 8px 0;
+  color: #334155;
+}
+
+  .details-card p a {
+    margin-left: 6px;
+    color: #2563eb;
+    text-decoration: none;
+  }
+
+    .details-card p a:hover {
+      text-decoration: underline;
+    }
+
+.not-found {
+  margin: 0 0 14px 0;
+  color: #64748b;
+}
+
+.details-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete,
+.btn-close {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+}
+
+  .btn-edit:hover {
+    background-color: #d97706;
+  }
+
+.btn-delete {
+  background-color: #dc2626;
+}
+
+  .btn-delete:hover {
+    background-color: #b91c1c;
+  }
+
+.btn-close {
+  background-color: #2563eb;
+}
+
+  .btn-close:hover {
+    background-color: #1d4ed8;
+  }

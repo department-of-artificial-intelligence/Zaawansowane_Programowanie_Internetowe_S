@@ -1,0 +1,103 @@
+@if (contact(); as current) {
+<section class="form-card">
+  <h3>Edytuj dane kontaktu</h3>
+
+  <form #form="ngForm" (ngSubmit)="saveChanges(form, current.id)">
+    <div class="form-group">
+      <label for="edit-firstName">Imię:</label>
+      <input id="edit-firstName"
+             name="firstName"
+             type="text"
+             [(ngModel)]="formModel.firstName"
+             required
+             pattern=".*\S.*"
+             #firstName="ngModel"
+             [class.invalid]="!firstName.control.valid && firstName.control.dirty" />
+      @if (!firstName.control.valid && firstName.control.dirty) {
+      <span class="error-message">Imię jest wymagane.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="edit-lastName">Nazwisko:</label>
+      <input id="edit-lastName"
+             name="lastName"
+             type="text"
+             [(ngModel)]="formModel.lastName"
+             required
+             pattern=".*\S.*"
+             #lastName="ngModel"
+             [class.invalid]="!lastName.control.valid && lastName.control.dirty" />
+      @if (!lastName.control.valid && lastName.control.dirty) {
+      <span class="error-message">Nazwisko jest wymagane.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <span class="group-label">Płeć:</span>
+      <div class="radio-row">
+        <label class="radio-option">
+          <input type="radio"
+                 name="sex"
+                 value="Female"
+                 [(ngModel)]="formModel.sex" />
+          Kobieta
+        </label>
+        <label class="radio-option">
+          <input type="radio"
+                 name="sex"
+                 value="Male"
+                 [(ngModel)]="formModel.sex" />
+          Mężczyzna
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="edit-phone">Telefon:</label>
+      <input id="edit-phone"
+             name="phone"
+             type="text"
+             [(ngModel)]="formModel.phone"
+             required
+             pattern=".*\S.*"
+             #phone="ngModel"
+             [class.invalid]="!phone.control.valid && phone.control.dirty" />
+      @if (!phone.control.valid && phone.control.dirty) {
+      <span class="error-message">Numer telefonu jest wymagany.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="edit-email">Adres e-mail:</label>
+      <input id="edit-email"
+             name="email"
+             type="email"
+             [(ngModel)]="formModel.email"
+             required
+             pattern=".*\S.*"
+             #email="ngModel"
+             [class.invalid]="!email.control.valid && email.control.dirty" />
+      @if (!email.control.valid && email.control.dirty) {
+      <span class="error-message">Adres e-mail jest wymagany.</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-save" [disabled]="!form.valid">
+        Zapisz zmiany
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancel(current.id)">
+        Anuluj
+      </button>
+    </div>
+  </form>
+</section>
+} @else {
+<section class="form-card">
+  <p class="not-found">Nie znaleziono kontaktu do edycji.</p>
+  <button type="button" class="btn-cancel" (click)="cancel()">
+    Powrót do listy
+  </button>
+</section>
+}

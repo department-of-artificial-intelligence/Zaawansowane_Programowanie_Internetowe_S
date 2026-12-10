@@ -1,0 +1,48 @@
+.not-found-card {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 28px 24px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.error-code {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.not-found-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.not-found-card p {
+  margin: 0 0 20px 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.btn-home {
+  display: inline-block;
+  padding: 9px 18px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+  .btn-home:hover {
+    background-color: #1d4ed8;
+  }

@@ -60,3 +60,26 @@
     </div>
   </form>
 </section>
+
+@if (isModalShown()) {
+<div class="dialog-backdrop" (click)="cancelClose()">
+  <div class="dialog-box"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="leave-dialog-title"
+       (click)="$event.stopPropagation()">
+    <h3 id="leave-dialog-title">Niezapisane zmiany</h3>
+    <p>
+      Formularz zawiera niezapisane dane. Czy na pewno chcesz opuścić tę stronę i odrzucić wprowadzone zmiany?
+    </p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-confirm" (click)="confirmClose()">
+        Tak, opuść
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancelClose()">
+        Zostań
+      </button>
+    </div>
+  </div>
+</div>
+}

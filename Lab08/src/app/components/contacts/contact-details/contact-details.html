@@ -1,0 +1,36 @@
+@if (contact(); as c) {
+<div class="details-card">
+  <div class="details-header">
+    <h3>Szczegóły kontaktu</h3>
+    <span class="sex-badge">
+      {{ c.sex === 'Female' ? 'Kobieta' : 'Mężczyzna' }}
+    </span>
+  </div>
+
+  <p class="contact-fullname">{{ c.firstName }} {{ c.lastName }}</p>
+  <p><strong>Telefon:</strong> {{ c.phone }}</p>
+  <p>
+    <strong>E-mail:</strong>
+    <a [href]="'mailto:' + c.email">{{ c.email }}</a>
+  </p>
+
+  <div class="details-actions">
+    <a class="btn-edit" [routerLink]="['/contacts', c.id, 'edit']">
+      Edytuj
+    </a>
+    <a class="btn-delete" [routerLink]="['/contacts', c.id, 'delete']">
+      Usuń
+    </a>
+    <button type="button" class="btn-close" (click)="close()">
+      Zamknij
+    </button>
+  </div>
+</div>
+} @else {
+<div class="details-card">
+  <p class="not-found">Nie znaleziono kontaktu o podanym identyfikatorze.</p>
+  <button type="button" class="btn-close" (click)="close()">
+    Powrót do listy
+  </button>
+</div>
+}
