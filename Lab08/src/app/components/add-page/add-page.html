@@ -1,0 +1,25 @@
+<h3>Dodaj nową stronę</h3>
+
+<form #pageForm="ngForm" (ngSubmit)="save()">
+  <div>
+    <label>Tytuł: <input name="title" [(ngModel)]="title" required /></label>
+  </div>
+  <div>
+    <label>Treść: <textarea name="content" [(ngModel)]="content"></textarea></label>
+  </div>
+  <button type="submit">Zapisz</button>
+  <button type="button" (click)="cancel()">Anuluj</button>
+</form>
+
+@if (isModalShown()) {
+  <div style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; max-width: 400px;">
+      <h4>Niezapisane zmiany</h4>
+      <p>Masz niezapisane dane w formularzu. Czy na pewno chcesz opuścić tę stronę?</p>
+      <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+        <button type="button" (click)="cancelClose()">Zostań</button>
+        <button type="button" (click)="confirmClose()">Opuść bez zapisywania</button>
+      </div>
+    </div>
+  </div>
+}

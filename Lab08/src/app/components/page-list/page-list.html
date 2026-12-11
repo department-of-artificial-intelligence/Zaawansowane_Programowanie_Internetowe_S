@@ -1,0 +1,24 @@
+<!-- src/app/components/page-list/page-list.html -->
+<div style="display: flex; gap: 2rem;">
+  <div>
+    <h2>Lista stron</h2>
+    <button [routerLink]="['/pages/add']">Dodaj nową stronę</button>
+
+    <ul>
+      @for (page of pageService.pages(); track page.id) {
+        <li>
+          <strong>{{ page.title }}</strong> —
+          <a [routerLink]="['/pages', page.id, 'details']" routerLinkActive="active-link">Szczegóły</a> |
+          <a [routerLink]="['/pages', page.id, 'edit']" routerLinkActive="active-link">Edytuj</a> |
+          <a [routerLink]="['/pages', page.id, 'remove']" routerLinkActive="active-link">Usuń</a>
+        </li>
+      } @empty {
+        <li>Brak stron na liście.</li>
+      }
+    </ul>
+  </div>
+
+  <div>
+    <router-outlet />
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<!-- src/app/components/page-details/page-details.html -->
+@if (page(); as p) {
+  <h3>Szczegóły strony #{{ p.id }}</h3>
+  <p><strong>Tytuł:</strong> {{ p.title }}</p>
+  <p><strong>Treść:</strong> {{ p.content }}</p>
+
+  <div style="display: flex; gap: 0.5rem;">
+    <button [routerLink]="['/pages', p.id, 'edit']">Edytuj</button>
+    <button [routerLink]="['/pages', p.id, 'remove']">Usuń</button>
+    <button (click)="back()">Zamknij</button>
+  </div>
+} @else {
+  <p>Nie znaleziono strony o podanym ID.</p>
+  <button (click)="back()">Powrót do listy</button>
+}

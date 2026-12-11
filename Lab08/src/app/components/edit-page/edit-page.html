@@ -1,0 +1,17 @@
+<!-- src/app/components/edit-page/edit-page.html -->
+@if (exists) {
+  <h3>Edycja strony #{{ id() }}</h3>
+  <form (ngSubmit)="save()">
+    <div>
+      <label>Tytuł: <input name="title" [(ngModel)]="title" required /></label>
+    </div>
+    <div>
+      <label>Treść: <textarea name="content" [(ngModel)]="content"></textarea></label>
+    </div>
+    <button type="submit">Zapisz zmiany</button>
+    <button type="button" (click)="cancel()">Anuluj</button>
+  </form>
+} @else {
+  <p>Nie znaleziono strony do edycji.</p>
+  <button (click)="cancel()">Powrót</button>
+}
