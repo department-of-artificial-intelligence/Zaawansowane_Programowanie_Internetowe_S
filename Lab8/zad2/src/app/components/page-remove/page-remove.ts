@@ -4,6 +4,12 @@ import { PageService } from '../../services/page.service';
 
 // @Component bez zmian
 
+@Component({
+  selector: 'app-page-remove',
+  imports: [],
+  templateUrl: './page-remove.html',
+  styleUrl: './page-remove.css'
+})
 export class PageRemove {
     private router = inject(Router);
     private pageService = inject(PageService);
