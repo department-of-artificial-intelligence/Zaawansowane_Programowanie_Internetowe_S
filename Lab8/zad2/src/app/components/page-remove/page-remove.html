@@ -1,0 +1,5 @@
+@if (page(); as p) {
+    <h3>Czy na pewno chcesz usunąć stronę „{{ p.name }}”?</h3>
+    <button (click)="confirm()">Tak, usuń</button>
+    <button (click)="cancel()">Nie</button>
+}

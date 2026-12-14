@@ -1,0 +1,20 @@
+<div class="layout">
+    <div>
+        <h2>Lista stron</h2>
+        <ul>
+            @for (page of pageService.pages(); track page.id) {
+                <li>
+                    <a [routerLink]="['/pages', page.id, 'details']"
+                       routerLinkActive="active">{{ page.name }}</a>
+                    <button [routerLink]="['/pages', page.id, 'remove']">Usuń</button>
+                </li>
+            } @empty {
+                <li>Lista stron jest pusta</li>
+            }
+        </ul>
+    </div>
+
+    <div>
+        <router-outlet />
+    </div>
+</div>

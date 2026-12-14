@@ -1,0 +1,4 @@
+div { margin-bottom: 10px; }
+input, textarea { width: 300px; }
+.error { color: red; margin-left: 8px; }
+button { margin-right: 8px; }

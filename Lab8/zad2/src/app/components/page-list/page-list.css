@@ -1,0 +1,5 @@
+.layout { display: flex; gap: 40px; }
+.layout > div { flex: 1; }
+li { margin-bottom: 6px; }
+li button { margin-left: 10px; }
+.active { font-weight: bold; }

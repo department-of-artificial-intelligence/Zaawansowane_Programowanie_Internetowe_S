@@ -1,0 +1,31 @@
+<h2>Dodaj stronę</h2>
+
+<form #pageForm="ngForm" (ngSubmit)="submit(pageForm)">
+    <div>
+        <label>Nazwa</label><br />
+        <input name="name" [(ngModel)]="page.name" required #name="ngModel" />
+        @if (name.invalid && name.touched) {
+            <span class="error">Podaj nazwę strony</span>
+        }
+    </div>
+
+    <div>
+        <label>Adres</label><br />
+        <input name="url" [(ngModel)]="page.url" required #url="ngModel" />
+        @if (url.invalid && url.touched) {
+            <span class="error">Podaj adres strony</span>
+        }
+    </div>
+
+    <div>
+        <label>Opis</label><br />
+        <textarea name="description" [(ngModel)]="page.description"
+                  required #desc="ngModel"></textarea>
+        @if (desc.invalid && desc.touched) {
+            <span class="error">Podaj opis</span>
+        }
+    </div>
+
+    <button type="submit" [disabled]="pageForm.invalid">Zapisz</button>
+    <button type="button" (click)="cancel()">Anuluj</button>
+</form>

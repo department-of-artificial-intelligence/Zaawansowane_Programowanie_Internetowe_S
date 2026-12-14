@@ -1,0 +1,8 @@
+@if (page(); as p) {
+    <h3>{{ p.name }}</h3>
+    <p><a [href]="p.url" target="_blank">{{ p.url }}</a></p>
+    <p>{{ p.description }}</p>
+    <button (click)="close()">Zamknij</button>
+} @else {
+    <p>Nie znaleziono strony.</p>
+}
