@@ -1,0 +1,13 @@
+@if (page(); as p) {
+  <div class="card m-4">
+    <div class="card-header">Szczegóły strony</div>
+    <div class="card-body">
+      <h3>{{ p.title }}</h3>
+      <p><strong>URL:</strong> <a [href]="p.url" target="_blank">{{ p.url }}</a></p>
+      <p><strong>Opis:</strong> {{ p.description }}</p>
+    </div>
+    <div class="card-footer">
+      <button class="btn btn-primary" (click)="back()">Powrót</button>
+    </div>
+  </div>
+}

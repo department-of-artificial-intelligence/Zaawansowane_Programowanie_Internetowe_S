@@ -1,0 +1,21 @@
+<div class="card m-4">
+  <div class="card-header">Dodaj nową stronę</div>
+  <div class="card-body">
+    <form #pageForm="ngForm" (ngSubmit)="submit(pageForm)">
+      <div class="mb-3">
+        <label class="form-label">Tytuł</label>
+        <input class="form-control" name="title" [(ngModel)]="page.title" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Adres URL</label>
+        <input class="form-control" name="url" [(ngModel)]="page.url" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Opis</label>
+        <textarea class="form-control" name="description" [(ngModel)]="page.description"></textarea>
+      </div>
+      <button type="submit" class="btn btn-success me-2">Zapisz</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Anuluj</button>
+    </form>
+  </div>
+</div>

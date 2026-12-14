@@ -1,0 +1,23 @@
+<div class="card m-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Lista stron</span>
+    <button class="btn btn-primary" [routerLink]="['/add']">Dodaj stronę</button>
+  </div>
+  <div class="card-body">
+    <ul class="list-group">
+      @for (page of pageService.pages(); track page.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ page.title }}</strong> – <a [href]="page.url" target="_blank">{{ page.url }}</a>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-info" [routerLink]="['/pages', page.id, 'details']">Szczegóły</button>
+            <button class="btn btn-sm btn-danger" [routerLink]="['/pages', page.id, 'remove']">Usuń</button>
+          </div>
+        </li>
+      } @empty {
+        <li class="alert alert-warning">Brak stron na liście</li>
+      }
+    </ul>
+  </div>
+</div>

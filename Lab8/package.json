@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@angular/forms": "^21.2.27",
+    "@angular/router": "^21.2.27"
+  }
+}
